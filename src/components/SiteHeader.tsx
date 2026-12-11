@@ -3,6 +3,7 @@ import EcosystemBar from '@/components/EcosystemBar'
 
 const NAV_LINKS = [
   { label: 'AI Agents', href: '/agents' },
+  { label: 'Company-in-a-Box', href: '/company-in-a-box' },
   { label: 'Free Tools', href: '/tools' },
   { label: 'Simulators', href: '/pro-tools' },
   { label: 'Toolkits', href: '/digital-products' },
