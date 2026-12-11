@@ -13,7 +13,7 @@ export type CheckoutType =
  *  Stripe isn't live yet). For one-time toolkits, pass name + amount (in cents). */
 export async function startCheckout(
   type: CheckoutType,
-  opts: { itemId?: string; name?: string; amount?: number; items?: string[] } = {}
+  opts: { itemId?: string; name?: string; amount?: number; items?: string[]; plan?: string } = {}
 ): Promise<void> {
   try {
     const res = await fetch('/api/stripe/checkout', {
@@ -25,6 +25,7 @@ export async function startCheckout(
         name: opts.name,
         amount: opts.amount,
         items: opts.items,
+        plan: opts.plan,
         return_origin: window.location.origin,
       }),
     })

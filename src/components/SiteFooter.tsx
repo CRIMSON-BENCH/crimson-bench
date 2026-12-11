@@ -21,6 +21,8 @@ const COLUMNS = [
   {
     title: 'Resources',
     links: [
+      { label: 'Start a Company', href: '/start-a-company' },
+      { label: 'Plans & Pricing', href: '/plans' },
       { label: 'Fractional Executives', href: '/fractional-exec' },
       { label: 'AI Agent Store', href: '/agents' },
       { label: 'Company-in-a-Box', href: '/company-in-a-box' },

@@ -122,7 +122,7 @@ export default function CompanyBoxGenerator() {
       )}
       {state === 'upsell' && (
         <p className="mt-4 text-sm text-amber-600 dark:text-amber-400">
-          You&rsquo;re out of AI tokens. <a href="/pricing" className="underline">Upgrade or top up</a> to generate the full build.
+          You&rsquo;re out of AI tokens. <a href="/plans" className="underline">Upgrade or top up</a> to generate the full build.
         </p>
       )}
       {state === 'soon' && <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">The full generator is being connected — your outline above is ready now.</p>}

@@ -135,7 +135,7 @@ export default function InstantCompanyBuilder({
       )}
       {state === 'upsell' && (
         <p className="mt-4 text-sm text-amber-600 dark:text-amber-400">
-          You&rsquo;re out of AI tokens. <a href="/pricing" className="underline">Upgrade or top up</a> to generate the full launch plan.
+          You&rsquo;re out of AI tokens. <a href="/plans" className="underline">Upgrade or top up</a> to generate the full launch plan.
         </p>
       )}
       {state === 'soon' && <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">The full builder is being connected — your starter kit above is ready now.</p>}
