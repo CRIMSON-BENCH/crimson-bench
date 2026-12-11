@@ -90,7 +90,7 @@ export default function FractionalScoper() {
       )}
       {state === 'upsell' && (
         <p className="mt-3 text-sm text-amber-600 dark:text-amber-400">
-          You&rsquo;re out of AI tokens. <a href="/pricing" className="underline">Upgrade or top up</a> to generate the scope-of-work.
+          You&rsquo;re out of AI tokens. <a href="/plans" className="underline">Upgrade or top up</a> to generate the scope-of-work.
         </p>
       )}
       {state === 'soon' && <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">The AI scoper is being connected. Meanwhile, <a href="/contact" className="underline">talk to an operator</a>.</p>}

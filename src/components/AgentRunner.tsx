@@ -80,7 +80,7 @@ export default function AgentRunner({ slug, inputLabel, inputPlaceholder }: Prop
       )}
       {state === 'upsell' && (
         <p className="mt-3 text-sm text-amber-600 dark:text-amber-400">
-          You’re out of AI tokens. <a href="/pricing" className="underline">Upgrade or top up</a> to run this agent live.
+          You’re out of AI tokens. <a href="/plans" className="underline">Upgrade or top up</a> to run this agent live.
         </p>
       )}
       {state === 'soon' && (

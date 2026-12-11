@@ -14,6 +14,7 @@ interface Body {
   name?: string
   amount?: number // cents
   items?: string[]
+  plan?: string // subscription tier id (e.g. 'pro', 'business'); defaults to 'pro'
   return_origin?: string
 }
 
@@ -37,7 +38,8 @@ export async function POST(req: Request) {
 
   try {
     if (body.type === 'subscription_monthly' || body.type === 'subscription_annual') {
-      const keys = planPriceKeys('pro')
+      const plan = body.plan || 'pro'
+      const keys = planPriceKeys(plan)
       const lookupKey = body.type === 'subscription_annual' ? keys.yearly : keys.monthly
       const session = await createCheckoutSession(stripe, {
         mode: 'subscription',
@@ -46,7 +48,7 @@ export async function POST(req: Request) {
         cancelUrl,
         clientReferenceId: userId ?? undefined,
         allowPromotionCodes: true,
-        metadata: { app_id: APP_ID, plan: 'pro', kind: body.type },
+        metadata: { app_id: APP_ID, plan, kind: body.type },
       })
       return NextResponse.json({ url: session.url })
     }
