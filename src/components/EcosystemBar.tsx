@@ -1,8 +1,27 @@
 'use client'
 
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs'
+import { SignInButton, UserButton, useAuth } from '@clerk/nextjs'
 import { APP_ID, CLERK_ENABLED, PORTFOLIO_APPS, crossAppUrl } from '@/lib/app'
 import ThemeToggle from '@/components/ThemeToggle'
+
+/** Clerk Core 3 removed the <SignedIn>/<SignedOut> control components, so the auth UI
+ *  is driven off the useAuth() hook instead. On a statically prerendered page the hook
+ *  reports isLoaded=false, so nothing renders at build time and Clerk hydrates it on the
+ *  client — the 16K SEO pages stay static. Only mounted when CLERK_ENABLED, so useAuth()
+ *  is never called outside a <ClerkProvider>. */
+function ClerkAuthControls() {
+  const { isLoaded, isSignedIn } = useAuth()
+  if (!isLoaded) return null
+  return isSignedIn ? (
+    <UserButton />
+  ) : (
+    <SignInButton mode="modal">
+      <button className="font-mono tracking-wider uppercase text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+        Sign In
+      </button>
+    </SignInButton>
+  )
+}
 
 /** The cross-app hub strip (§3.10) + theme + auth. The Crimson Bench is the portfolio
  *  hub, so this ships here first; sibling apps link back through the same UTM funnels. */
@@ -33,18 +52,7 @@ export default function EcosystemBar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           {CLERK_ENABLED ? (
-            <>
-              <SignedOut>
-                <SignInButton mode="modal">
-                  <button className="font-mono tracking-wider uppercase text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
-                    Sign In
-                  </button>
-                </SignInButton>
-              </SignedOut>
-              <SignedIn>
-                <UserButton />
-              </SignedIn>
-            </>
+            <ClerkAuthControls />
           ) : (
             <a
               href="/sign-in"
