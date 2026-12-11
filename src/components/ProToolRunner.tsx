@@ -34,7 +34,7 @@ export default function ProToolRunner({ id, locked = false }: { id: string; lock
     setAiState('loading'); setAiText('')
     try {
       const results = Object.fromEntries(result.metrics.map(m => [m.label, m.value]))
-      const text = await requestAIAnalysis({ tool: tool.name, inputs: vals, results })
+      const text = await requestAIAnalysis({ tool: tool.name, inputs: vals, results, tier: 'pro' })
       if (!text) setAiState('soon'); else { setAiText(text); setAiState('idle') }
     } catch { setAiState('error') }
   }

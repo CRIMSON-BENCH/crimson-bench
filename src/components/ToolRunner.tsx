@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { getToolById, type OutFormat } from '@/lib/tools'
-import { downloadResults, requestAIAnalysis, AI_ENDPOINT } from '@/lib/tool-actions'
+import { downloadResults, requestAIAnalysis } from '@/lib/tool-actions'
 
 function fmt(value: number, format: OutFormat): string {
   if (!isFinite(value)) return '—'
@@ -50,7 +50,7 @@ export default function ToolRunner({ id }: { id: string }) {
     setAiState('loading'); setAiText('')
     try {
       const results = Object.fromEntries(tool.outputs.map(o => [o.label, fmt(outputs[o.key], o.format)]))
-      const text = await requestAIAnalysis({ tool: tool.name, inputs: vals, results })
+      const text = await requestAIAnalysis({ tool: tool.name, inputs: vals, results, tier: 'free' })
       if (!text) { setAiState('soon') } else { setAiText(text); setAiState('idle') }
     } catch { setAiState('error') }
   }
