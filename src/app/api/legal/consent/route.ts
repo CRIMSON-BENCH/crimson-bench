@@ -30,11 +30,12 @@ export async function POST(req: Request) {
       const sb = createClient(url, key, { auth: { persistSession: false } })
       const { error } = await sb.from('legal_consents').insert({
         user_id: record.userId,
+        app_id: record.appId ?? APP_ID,
+        kind: 'signup',
         version: record.version,
         accepted_at: record.acceptedAt,
         ip: record.ip ?? null,
         user_agent: record.userAgent ?? null,
-        app_id: record.appId ?? APP_ID,
       })
       persisted = !error
     }

@@ -13,20 +13,55 @@ function supabase() {
   return createClient(url, key, { auth: { persistSession: false } })
 }
 
-async function setEntitlement(userId: string, pro: boolean, plan: string) {
+async function setEntitlement(
+  userId: string,
+  pro: boolean,
+  plan: string,
+  period?: { currentPeriodEnd?: string | null; cancelAtPeriodEnd?: boolean }
+) {
   const sb = supabase()
   if (!sb) return
+  await sb.from('entitlements').upsert(
+    {
+      user_id: userId,
+      app_id: APP_ID,
+      pro,
+      plan,
+      current_period_end: period?.currentPeriodEnd ?? null,
+      cancel_at_period_end: period?.cancelAtPeriodEnd ?? false,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,app_id' }
+  )
+}
+
+async function recordPurchase(userId: string, productId: string, sessionId: string) {
+  const sb = supabase()
+  if (!sb || !productId) return
+  // Idempotent on the Stripe session id — a replayed webhook won't double-grant.
   await sb
-    .from('entitlements')
+    .from('purchases')
     .upsert(
-      { user_id: userId, app_id: APP_ID, pro, plan, updated_at: new Date().toISOString() },
-      { onConflict: 'user_id,app_id' }
+      { user_id: userId, product_id: productId, app_id: APP_ID, stripe_session_id: sessionId },
+      { onConflict: 'stripe_session_id' }
     )
 }
 
-/** Stripe webhook → entitlement sync. Signed assets + Pro features read `entitlements`
- *  (keyed by the Clerk user id in client_reference_id). Returns 200 when not configured so
- *  Stripe test pings don't error; a bad signature is a hard 400. */
+const iso = (unixSeconds: number | null | undefined) =>
+  unixSeconds ? new Date(unixSeconds * 1000).toISOString() : null
+
+// `current_period_end` moved from the subscription top-level to the subscription item in
+// recent Stripe API versions — read it defensively so it works across versions.
+function subPeriodEnd(sub: Stripe.Subscription): number | null {
+  const s = sub as unknown as {
+    current_period_end?: number
+    items?: { data?: Array<{ current_period_end?: number }> }
+  }
+  return s.items?.data?.[0]?.current_period_end ?? s.current_period_end ?? null
+}
+
+/** Stripe webhook → entitlement + purchase sync (schema v2). Returns 200 when not configured
+ *  so test pings don't error; a bad signature is a hard 400. */
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY
   const whSecret = process.env.STRIPE_WEBHOOK_SECRET
@@ -47,8 +82,34 @@ export async function POST(req: Request) {
     if (event.type === 'checkout.session.completed') {
       const s = event.data.object as Stripe.Checkout.Session
       const userId = s.client_reference_id
-      const plan = (s.metadata?.plan as string) || 'pro'
-      if (userId) await setEntitlement(userId, true, plan)
+      if (s.mode === 'subscription' && s.subscription && userId) {
+        const sub = await stripe.subscriptions.retrieve(s.subscription as string)
+        await setEntitlement(userId, true, (s.metadata?.plan as string) || 'pro', {
+          currentPeriodEnd: iso(subPeriodEnd(sub)),
+          cancelAtPeriodEnd: sub.cancel_at_period_end,
+        })
+      } else if (userId) {
+        // One-time purchase → grant the specific product (idempotent on session id).
+        const productId = (s.metadata?.item_id as string) || ''
+        if (productId) await recordPurchase(userId, productId, s.id)
+      }
+    } else if (event.type === 'customer.subscription.updated') {
+      const sub = event.data.object as Stripe.Subscription
+      const userId = (sub.metadata?.client_reference_id as string) || null
+      if (userId) {
+        const sb = supabase()
+        if (sb) {
+          await sb
+            .from('entitlements')
+            .update({
+              current_period_end: iso(subPeriodEnd(sub)),
+              cancel_at_period_end: sub.cancel_at_period_end,
+              updated_at: new Date().toISOString(),
+            })
+            .eq('user_id', userId)
+            .eq('app_id', APP_ID)
+        }
+      }
     } else if (event.type === 'customer.subscription.deleted') {
       const sub = event.data.object as Stripe.Subscription
       const userId = (sub.metadata?.client_reference_id as string) || null

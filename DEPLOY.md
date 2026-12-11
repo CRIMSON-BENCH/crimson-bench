@@ -58,14 +58,13 @@ The app builds and serves with none of the env vars set (auth/AI/checkout degrad
 - `NEXT_PUBLIC_HERO_VIDEO_URL`, `NEXT_PUBLIC_HERO_POSTER_URL` — hero film
 - `NEXT_PUBLIC_CONTACT_ENDPOINT` / `NEXT_PUBLIC_SUBSCRIBE_ENDPOINT` — override the first-party `/api/contact`
 
-## Supabase tables (created by the owner; all routes fail closed until they exist)
+## Supabase tables (shared project `cgdzcmehbqlngrqcorxg`)
 
-- `legal_consents` (user_id, version, accepted_at, ip, user_agent, app_id)
-- `entitlements` (user_id, app_id, pro bool, plan, updated_at)
-- `app_flags` (app_id, ai_paused bool, updated_at) — the Command Center kill-switch
-- `api_keys` (key, user_id, active bool) — public API / MCP auth
-- `purchases` (user_id, product_id) — one-time paid downloads
-- `leads` (first_name, last_name, email, company, message, source, subscribe, app_id, created_at)
+The 6 operational tables — `legal_consents`, `entitlements`, `app_flags`, `api_keys`
+(hash-based), `purchases`, `leads` — are defined in **`db/schema.sql`** (app_id-scoped, RLS on,
+server-only via the service role). Apply that file to the shared project. Requires
+`SUPABASE_SERVICE_ROLE_KEY`; the anon key cannot read/write these tables. Routes fail closed
+until the tables exist.
 
 ## Catalog
 

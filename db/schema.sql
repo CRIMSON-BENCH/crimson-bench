@@ -1,24 +1,21 @@
--- The Crimson Bench V2 — operational schema for the SHARED Supabase project
+-- The Crimson Bench V2 — operational schema v2 for the SHARED Supabase project
 -- (crimson-bench-portfolio, ref cgdzcmehbqlngrqcorxg, us-east-1).
 --
 -- ONE project serves all 7 apps; every row is app_id-scoped. These 6 tables are written and
 -- read ONLY by server-side API routes (src/app/api/*) using the SERVICE ROLE key. RLS is
--- enabled with NO public policies, so the anon key has no access. Each app's Vercel env must
--- set SUPABASE_SERVICE_ROLE_KEY (the anon key alone cannot read/write these tables).
+-- enabled with NO public policies, so the anon key has no access. Set SUPABASE_SERVICE_ROLE_KEY
+-- in each app's Vercel env (the anon key alone cannot read/write these tables).
 --
--- Columns match exactly how the code queries them:
---   legal_consents  ← POST /api/legal/consent        (insert user_id, version, accepted_at, ip, user_agent, app_id)
---   entitlements    ← Stripe webhook / /api/entitlement / download gate  (upsert on (user_id, app_id))
---   app_flags       ← /api/command/kill-switch, read by every AI route   (upsert on app_id; ai_paused)
---   api_keys        ← /api/v1/* + /api/mcp auth       (select user_id, active WHERE key)
---   purchases       ← /api/download/[slug] gate        (select WHERE user_id + product_id)
---   leads           ← POST /api/contact               (insert contact / newsletter capture)
+-- App-specific light tables (none for The Crimson Bench today) live in the `cb` schema,
+-- separate from these shared operational tables in `public`.
+create schema if not exists cb;
 
--- 1. legal_consents — versioned, timestamped signup consent (BUILD-SPEC §3.6)
+-- 1. legal_consents — versioned, timestamped consent (§3.6). kind: signup | parental (minors)
 create table if not exists public.legal_consents (
   id          bigint generated always as identity primary key,
   user_id     text not null,
   app_id      text not null,
+  kind        text not null default 'signup' check (kind in ('signup', 'parental')),
   version     text not null,
   accepted_at timestamptz not null default now(),
   ip          text,
@@ -27,39 +24,47 @@ create table if not exists public.legal_consents (
 );
 create index if not exists legal_consents_user_app_idx on public.legal_consents (user_id, app_id);
 
--- 2. entitlements — per-user, per-app plan / Pro state (set by the Stripe webhook)
+-- 2. entitlements — per-user, per-app plan / Pro state + subscription period (Stripe webhook)
 create table if not exists public.entitlements (
-  user_id    text not null,
-  app_id     text not null,
-  pro        boolean not null default false,
-  plan       text not null default 'free',
-  updated_at timestamptz not null default now(),
-  primary key (user_id, app_id)   -- app-scoped: one user can hold entitlements in several apps
+  user_id              text not null,
+  app_id               text not null,
+  pro                  boolean not null default false,
+  plan                 text not null default 'free',
+  current_period_end   timestamptz,
+  cancel_at_period_end boolean not null default false,
+  updated_at           timestamptz not null default now(),
+  primary key (user_id, app_id)
 );
 
--- 3. app_flags — per-app operational flags; ai_paused = the Command Center kill-switch (§3.3)
+-- 3. app_flags — ai_paused = the Command Center paid-AI kill-switch (§3.3)
 create table if not exists public.app_flags (
   app_id     text primary key,
   ai_paused  boolean not null default false,
   updated_at timestamptz not null default now()
 );
 
--- 4. api_keys — public REST API / MCP auth; a Bearer key maps to its owning user (§3.9)
+-- 4. api_keys — HASH-based public API / MCP auth (§3.9). The raw key is NEVER stored; we keep
+--    only its SHA-256 hash (lookup) and a short display prefix.
 create table if not exists public.api_keys (
-  key        text primary key,
-  user_id    text not null,
-  app_id     text,
-  active     boolean not null default true,
-  created_at timestamptz not null default now()
+  key_hash     text primary key,
+  key_prefix   text,
+  name         text,
+  user_id      text not null,
+  app_id       text,
+  active       boolean not null default true,
+  last_used_at timestamptz,
+  created_at   timestamptz not null default now()
 );
 create index if not exists api_keys_user_idx on public.api_keys (user_id);
 
--- 5. purchases — one-time paid-asset entitlements that gate signed downloads (§3.5)
+-- 5. purchases — one-time paid-asset entitlements that gate signed downloads (§3.5).
+--    stripe_session_id is unique for webhook idempotency.
 create table if not exists public.purchases (
-  user_id    text not null,
-  product_id text not null,        -- {appId}_{family}_{slug}, globally unique across the portfolio
-  app_id     text not null,
-  created_at timestamptz not null default now(),
+  user_id           text not null,
+  product_id        text not null,   -- {appId}_{family}_{slug}, globally unique
+  app_id            text not null,
+  stripe_session_id text unique,
+  created_at        timestamptz not null default now(),
   primary key (user_id, product_id)
 );
 
@@ -86,5 +91,4 @@ alter table public.app_flags      enable row level security;
 alter table public.api_keys       enable row level security;
 alter table public.purchases      enable row level security;
 alter table public.leads          enable row level security;
--- No policies are defined on purpose: the anon/authenticated roles get NO access, and the
--- SERVICE ROLE key used by the API routes bypasses RLS. Do NOT add permissive anon policies.
+-- No policies on purpose: anon/authenticated get no access; the service role bypasses RLS.
