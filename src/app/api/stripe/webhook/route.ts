@@ -20,7 +20,7 @@ async function setEntitlement(userId: string, pro: boolean, plan: string) {
     .from('entitlements')
     .upsert(
       { user_id: userId, app_id: APP_ID, pro, plan, updated_at: new Date().toISOString() },
-      { onConflict: 'user_id' }
+      { onConflict: 'user_id,app_id' }
     )
 }
 
