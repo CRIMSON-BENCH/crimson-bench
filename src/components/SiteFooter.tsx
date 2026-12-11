@@ -26,6 +26,7 @@ const COLUMNS = [
       { label: 'Fractional Executives', href: '/fractional-exec' },
       { label: 'AI Agent Store', href: '/agents' },
       { label: 'Company-in-a-Box', href: '/company-in-a-box' },
+      { label: 'Developers / API', href: '/developers' },
       { label: 'Search', href: '/search' },
       { label: 'Bundles — Save 20%', href: '/bundles' },
       { label: 'Ecosystem', href: '/ecosystem' },
