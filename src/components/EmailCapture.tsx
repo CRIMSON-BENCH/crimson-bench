@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 
-// Reuses the contact backend by default; override with NEXT_PUBLIC_SUBSCRIBE_ENDPOINT
-// when a dedicated Lovable /subscribe function exists.
+// First-party contact/subscribe endpoint (/api/contact). Override with
+// NEXT_PUBLIC_SUBSCRIBE_ENDPOINT (or NEXT_PUBLIC_CONTACT_ENDPOINT).
 const ENDPOINT =
   process.env.NEXT_PUBLIC_SUBSCRIBE_ENDPOINT ||
   process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ||
-  'https://crimson-bench-connect.lovable.app/api/public/contact'
+  '/api/contact'
 
 export default function EmailCapture({
   heading = 'Get the Operator’s Kit — free.',

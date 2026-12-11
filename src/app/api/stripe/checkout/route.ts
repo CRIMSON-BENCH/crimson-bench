@@ -18,7 +18,7 @@ interface Body {
   return_origin?: string
 }
 
-/** Creates a Stripe Checkout Session (replaces the old Lovable checkout). Subscriptions use
+/** Creates a Stripe Checkout Session (first-party; replaces the old external checkout). Subscriptions use
  *  the §3.4 price lookup keys; one-time items use ad-hoc price_data so they work before the
  *  full catalog is seeded. Returns { url: null } when Stripe isn't configured → client
  *  falls back to /contact, preserving the current UX. */

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import AiDisclaimer from '@/components/AiDisclaimer'
 
 interface PlanFamily {
   id: string
@@ -113,6 +114,7 @@ export default function CompanyBoxGenerator() {
         <div className="mt-6 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/40 dark:bg-brand-950/20 p-6">
           <p className="font-mono text-[10px] tracking-widest uppercase text-brand-700 dark:text-brand-300 mb-2">Your tailored build</p>
           <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">{generated}</p>
+          <AiDisclaimer className="mt-3" />
         </div>
       )}
       {state === 'preview' && (

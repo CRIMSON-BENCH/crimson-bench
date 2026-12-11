@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { FRACTIONAL_ROLES } from '@/lib/fractional'
+import AiDisclaimer from '@/components/AiDisclaimer'
 
 export default function FractionalScoper() {
   const [situation, setSituation] = useState('')
@@ -80,6 +81,7 @@ export default function FractionalScoper() {
       {output && (
         <div className="mt-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
           <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">{output}</p>
+          <AiDisclaimer className="mt-3" />
         </div>
       )}
       {state === 'preview' && (

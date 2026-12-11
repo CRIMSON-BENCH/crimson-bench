@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import AiDisclaimer from '@/components/AiDisclaimer'
 
 interface Props {
   slug: string
@@ -71,6 +72,7 @@ export default function AgentRunner({ slug, inputLabel, inputPlaceholder }: Prop
       {output && (
         <div className="mt-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
           <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">{output}</p>
+          <AiDisclaimer className="mt-3" />
         </div>
       )}
       {state === 'preview' && (

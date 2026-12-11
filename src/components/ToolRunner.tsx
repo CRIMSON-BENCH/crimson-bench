@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { getToolById, type OutFormat } from '@/lib/tools'
 import { downloadResults, requestAIAnalysis } from '@/lib/tool-actions'
+import AiDisclaimer from '@/components/AiDisclaimer'
 
 function fmt(value: number, format: OutFormat): string {
   if (!isFinite(value)) return '—'
@@ -119,6 +120,7 @@ export default function ToolRunner({ id }: { id: string }) {
           )}
           {aiState === 'error' && <p className="text-sm text-red-600">Couldn&apos;t reach the AI service. Try again in a moment.</p>}
           {aiText && <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{aiText}</p>}
+          {aiText && <AiDisclaimer className="mt-3" />}
         </div>
       )}
     </div>
