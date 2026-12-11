@@ -1,0 +1,13 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "The Crimson Bench",
+  "name_for_model": "the_crimson_bench",
+  "description_for_human": "Operator AI agents and company-building tools from The Crimson Bench.",
+  "description_for_model": "Run operator-grade AI agents (fractional CFO, unit-economics, hiring, board deck, GTM, pricing, fundraising, investor update, ops, compliance), assemble a tailored Company-in-a-Box, scope a fractional-executive engagement, and spin up an instant company from a business idea. All generation is metered against the authenticated user's token wallet.",
+  "auth": { "type": "service_http", "authorization_type": "bearer" },
+  "api": { "type": "openapi", "url": "https://www.crimsonbench.com/openapi.json" },
+  "mcp": { "transport": "http", "url": "https://www.crimsonbench.com/api/mcp" },
+  "logo_url": "https://www.crimsonbench.com/favicon.ico",
+  "contact_email": "hello@crimsonbench.com",
+  "legal_info_url": "https://www.crimsonbench.com/legal/terms"
+}

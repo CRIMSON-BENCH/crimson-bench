@@ -1,4 +1,5 @@
 import { ECOSYSTEM, ECO_DISCOUNT_PCT, ECO_COUPON } from '@/lib/ecosystem'
+import { crossAppUrl } from '@/lib/app'
 
 /** Cross-promo cards for the founder's other apps. `limit` trims for compact strips. */
 export default function Ecosystem({ limit }: { limit?: number }) {
@@ -8,7 +9,7 @@ export default function Ecosystem({ limit }: { limit?: number }) {
       {apps.map(app => (
         <a
           key={app.name}
-          href={`${app.url}?ref=crimsonbench`}
+          href={crossAppUrl(app.url, { campaign: 'ecosystem-card' })}
           target="_blank"
           rel="noopener noreferrer"
           className="bg-white dark:bg-slate-950 p-6 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group flex flex-col"
