@@ -9,11 +9,12 @@ import { BLOG_ARTICLES } from '@/lib/blog'
 import { GLOSSARY_TERMS } from '@/lib/glossary'
 import { SUITE_BUNDLES } from '@/lib/suite-bundles'
 import { WORKFLOWS } from '@/lib/workflows'
+import { SITE_URL } from '@/lib/app'
 
 const BLOG_CATEGORIES = ['strategy', 'finance', 'technology', 'operations', 'people']
 const GLOSSARY_CATEGORIES = ['finance', 'strategy', 'operations', 'people', 'technology', 'legal', 'general']
 
-const BASE = 'https://www.crimsonbench.com'
+const BASE = SITE_URL
 
 function url(path: string, priority: number = 0.5, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] = 'monthly'): MetadataRoute.Sitemap[number] {
   return { url: `${BASE}${path}`, lastModified: new Date(), changeFrequency, priority }

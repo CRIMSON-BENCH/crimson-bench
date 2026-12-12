@@ -4,7 +4,12 @@
 export const APP_ID = process.env.NEXT_PUBLIC_APP_ID || 'cb'
 
 export const APP_NAME = 'The Crimson Bench'
-export const APP_DOMAIN = 'crimsonbench.com'
+export const APP_DOMAIN = 'www.crimsonbench.com'
+
+/** Canonical absolute site URL — the single source for metadataBase, robots, sitemap, and
+ *  schema bases. Default matches the SEO config (www); the owner overrides via
+ *  NEXT_PUBLIC_SITE_URL to match whichever host actually serves production (apex vs www). */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.crimsonbench.com'
 
 /** True when Clerk keys are present; gates auth UI so the site builds/serves without them. */
 export const CLERK_ENABLED = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
@@ -26,7 +31,7 @@ export interface PortfolioApp {
   blurb: string
 }
 export const PORTFOLIO_APPS: PortfolioApp[] = [
-  { id: 'cb', name: 'The Crimson Bench', url: 'https://crimsonbench.com', blurb: 'Business-building platform' },
+  { id: 'cb', name: 'The Crimson Bench', url: 'https://www.crimsonbench.com', blurb: 'Business-building platform' },
   { id: '3db', name: '3DBuildBot', url: 'https://3dbuildbot.com', blurb: 'Parametric 3D + print' },
   { id: 'poly', name: 'PolySim OS', url: 'https://polysimos.com', blurb: 'The browser MATLAB' },
   { id: 'rfp', name: 'RFPScribe', url: 'https://rfpscribe.com', blurb: 'Grants & RFP drafting' },

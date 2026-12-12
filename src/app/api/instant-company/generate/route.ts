@@ -4,6 +4,7 @@ import { isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai
 import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError, WalletNotConfiguredError } from '@crimson-bench/core/wallet'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
+import { aiPausedForApp } from '@/lib/ai-guard'
 import { getAgent } from '@/lib/agents'
 import {
   getBusinessType,
@@ -39,19 +40,6 @@ function buildKit(idea: string, category: BizCategory) {
       url: crossAppUrl(c.url, { campaign: 'instant-company' }),
     })),
     ideaEcho: idea.slice(0, 200),
-  }
-}
-
-async function aiPausedForApp(): Promise<boolean> {
-  try {
-    const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    if (!url || !key) return false
-    const sb = createClient(url, key, { auth: { persistSession: false } })
-    const { data } = await sb.from('app_flags').select('ai_paused').eq('app_id', APP_ID).maybeSingle()
-    return !!data?.ai_paused
-  } catch {
-    return false
   }
 }
 
