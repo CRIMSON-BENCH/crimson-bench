@@ -6,9 +6,21 @@ import { creditWallet } from '@/lib/wallet-credit'
 import { APP_ID } from '@/lib/app'
 import { sendReceipt, sendSubscriptionWelcome, sendPaymentFailed, fmtAmount } from '@/lib/email'
 import type { ReceiptLineItem } from '@crimson-bench/core/email'
+import { track } from '@vercel/analytics/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+
+// Authoritative conversion events (Vercel Analytics) fire from the webhook — on the real Stripe
+// payment, not a client redirect that may never return. `paid` completes the signup → checkout →
+// paid funnel; `wallet_topup` breaks out token-pack purchases. Never blocks or breaks the 200.
+async function safeTrack(name: string, props: Record<string, string | number | boolean | null>) {
+  try {
+    await track(name, props)
+  } catch {
+    /* analytics is best-effort; never affect webhook control flow */
+  }
+}
 
 function supabase() {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -108,6 +120,12 @@ export async function POST(req: Request) {
           currentPeriodEnd: iso(subPeriodEnd(sub)),
           cancelAtPeriodEnd: sub.cancel_at_period_end,
         })
+        await safeTrack('paid', {
+          kind: 'subscription',
+          plan: (s.metadata?.plan as string) || 'pro',
+          amount: (s.amount_total ?? 0) / 100,
+          currency: (s.currency || 'usd').toUpperCase(),
+        })
       } else if (userId) {
         // One-time purchase → grant the specific product (idempotent on session id).
         const productId = (s.metadata?.item_id as string) || ''
@@ -151,6 +169,25 @@ export async function POST(req: Request) {
             total: fmtAmount(s.amount_total, s.currency || 'usd'),
             currency: (s.currency || 'usd').toUpperCase(),
             idempotencyKey: event.id,
+          })
+        }
+        // Conversion events: a token pack is a wallet top-up; any other one-time buy is `paid`.
+        const paidAmount = (s.amount_total ?? 0) / 100
+        const paidCurrency = (s.currency || 'usd').toUpperCase()
+        if (isTokens) {
+          const pack = productId ? tokenPackByCatalogId(productId) : null
+          await safeTrack('wallet_topup', {
+            tokens: pack?.tokens ?? 0,
+            item: productId || '',
+            amount: paidAmount,
+            currency: paidCurrency,
+          })
+        } else {
+          await safeTrack('paid', {
+            kind: 'product',
+            item: productId || '',
+            amount: paidAmount,
+            currency: paidCurrency,
           })
         }
       }

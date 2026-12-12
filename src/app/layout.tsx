@@ -7,6 +7,7 @@ import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import ConsentRecorder from '@/components/ConsentRecorder'
 import EntitlementSync from '@/components/EntitlementSync'
+import SignupTracker from '@/components/SignupTracker'
 import { CLERK_ENABLED, SITE_URL } from '@/lib/app'
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           {CLERK_ENABLED && <ConsentRecorder />}
           {CLERK_ENABLED && <EntitlementSync />}
+          {CLERK_ENABLED && <SignupTracker />}
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

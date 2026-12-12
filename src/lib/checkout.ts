@@ -1,3 +1,5 @@
+import { track } from '@vercel/analytics'
+
 // Checkout seam → the app's own Stripe route (/api/stripe/checkout), which uses
 // @crimson-bench/core/stripe. When Stripe isn't configured the route returns { url: null }
 // and buttons fall back to /contact (preserving the pre-Stripe UX).
@@ -52,6 +54,8 @@ export async function startCheckout(
     })
     const data = await res.json().catch(() => null)
     if (data && data.url) {
+      // Funnel step: a real Stripe Checkout is about to open (not the /contact fallback).
+      track('checkout_started', { type, item: opts.itemId ?? opts.bundleId ?? opts.plan ?? type })
       window.location.href = data.url
       return
     }
