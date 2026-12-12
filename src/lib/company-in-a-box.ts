@@ -3,6 +3,9 @@
 // models, compliance kits, case-study toolkits). Free = a deterministic preview outline;
 // paid (metered Claude) = the full tailored plan with first-draft content per item.
 
+import { catalogId } from '@crimson-bench/core/stripe'
+import { APP_ID } from '@/lib/app'
+
 export type Stage = 'idea' | 'seed' | 'growth' | 'scale'
 
 export interface BoxFamily {
@@ -85,3 +88,54 @@ export function buildStarterPlan(profile: CompanyProfile): { family: BoxFamily; 
 
 export const CIB_SYSTEM_PROMPT =
   'You are a company-builder at The Crimson Bench who has stood up hundreds of companies. From the company profile, assemble a tailored "Company-in-a-Box": the document families they need NOW (prioritized for their stage), the specific items in each and why, the two gaps founders at this stage most often miss, and a tight first-draft outline for the single most urgent document. Be specific, practical, and confident. No hedging, no disclaimers.'
+
+// --- Deliverables-first binding (§3.4/§8) -------------------------------------------------
+// Each box item is a real catalog deliverable: canonical §3.4 id ({appId}_{family}_{slug}), so
+// the generated box is a shopping/entitlement list the bulk catalog + all-access membership
+// resolve, not just prose. The paid build adds first-draft content for the most urgent item.
+
+export function slugifyItem(label: string): string {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+}
+
+export interface Deliverable {
+  label: string
+  slug: string
+  /** Canonical §3.4 catalog id, e.g. cb_doc_operating-agreement-bylaws. */
+  catalogId: string
+}
+
+export interface DeliverableGroup {
+  familyId: string
+  familyName: string
+  catalogFamily: BoxFamily['catalogFamily']
+  blurb: string
+  items: Deliverable[]
+}
+
+function toDeliverable(family: BoxFamily, label: string): Deliverable {
+  const slug = slugifyItem(label)
+  return { label, slug, catalogId: catalogId({ appId: APP_ID, family: family.catalogFamily, slug }) }
+}
+
+/** Deterministic deliverables manifest for a profile — every item bound to a real catalog id.
+ *  The "over the 17K catalog" spine: free preview and paid build both render it; the paid build
+ *  adds first-draft content. */
+export function boxDeliverables(profile: CompanyProfile): DeliverableGroup[] {
+  return buildStarterPlan(profile).map(({ family, items }) => ({
+    familyId: family.id,
+    familyName: family.name,
+    catalogFamily: family.catalogFamily,
+    blurb: family.blurb,
+    items: items.map((label) => toDeliverable(family, label)),
+  }))
+}
+
+export interface CIBResult {
+  headline: string
+  gaps: string[]
+  mostUrgent: { label: string; draft: string }
+}
+
+export const CIB_JSON_PROMPT =
+  'You are a company-builder at The Crimson Bench who has stood up hundreds of companies. From the company profile and its candidate deliverable families, return STRICT JSON: {"headline": string, "gaps": string[], "mostUrgent": {"label": string, "draft": string}}. headline: one confident sentence on what to stand up first for this stage. gaps: the 2–3 things founders at this stage most often miss. mostUrgent: the single most urgent deliverable, with a usable FIRST-DRAFT (real editable content, not an outline). Be specific and practical. No hedging, no disclaimers.'
