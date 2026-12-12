@@ -3,6 +3,8 @@ import Stripe from 'stripe'
 import { createCheckoutSession } from '@crimson-bench/core/stripe'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
 import { planPriceKeys } from '@/lib/catalog'
+import { getSuiteBundle, bundleMonthlyCents, bundleYearlyCents } from '@/lib/suite-bundles'
+import { isValidReferralCode } from '@/lib/referral'
 import { APP_ID } from '@/lib/app'
 
 export const runtime = 'nodejs'
@@ -15,6 +17,8 @@ interface Body {
   amount?: number // cents
   items?: string[]
   plan?: string // subscription tier id (e.g. 'pro', 'business'); defaults to 'pro'
+  bundle_id?: string // cross-app stack id (e.g. 'founder-stack')
+  ref?: string // portfolio referral code (CB-XXXXXX)
   return_origin?: string
 }
 
@@ -35,6 +39,8 @@ export async function POST(req: Request) {
   const successUrl = `${origin}/?checkout=success`
   const cancelUrl = `${origin}/pricing/?checkout=cancel`
   const userId = await getAuthedUserId().catch(() => null)
+  const referralCode = body.ref && isValidReferralCode(body.ref) ? body.ref : ''
+  const ref: Record<string, string> = referralCode ? { referral_code: referralCode } : {}
 
   try {
     if (body.type === 'subscription_monthly' || body.type === 'subscription_annual') {
@@ -48,7 +54,38 @@ export async function POST(req: Request) {
         cancelUrl,
         clientReferenceId: userId ?? undefined,
         allowPromotionCodes: true,
-        metadata: { app_id: APP_ID, plan, kind: body.type },
+        metadata: { app_id: APP_ID, plan, kind: body.type, ...ref },
+      })
+      return NextResponse.json({ url: session.url })
+    }
+
+    // Cross-app stack subscription — price computed server-side from the bundle (never trust
+    // the client). Uses ad-hoc recurring price_data so it works before the catalog is seeded;
+    // entitlement.plan = bundle id, which the suite resolver maps to the member apps.
+    if (body.type === 'bundle_monthly' || body.type === 'bundle_annual') {
+      const bundle = body.bundle_id ? getSuiteBundle(body.bundle_id) : undefined
+      if (!bundle) return NextResponse.json({ error: 'unknown_bundle' }, { status: 404 })
+      const annual = body.type === 'bundle_annual'
+      const unit = annual ? bundleYearlyCents(bundle) : bundleMonthlyCents(bundle)
+      const session = await stripe.checkout.sessions.create({
+        mode: 'subscription',
+        line_items: [
+          {
+            quantity: 1,
+            price_data: {
+              currency: 'usd',
+              unit_amount: unit,
+              recurring: { interval: annual ? 'year' : 'month' },
+              product_data: { name: `Crimson Bench — ${bundle.name}` },
+            },
+          },
+        ],
+        success_url: successUrl,
+        cancel_url: cancelUrl,
+        client_reference_id: userId ?? undefined,
+        allow_promotion_codes: true,
+        subscription_data: { metadata: { app_id: APP_ID, plan: bundle.id, client_reference_id: userId ?? '' } },
+        metadata: { app_id: APP_ID, plan: bundle.id, kind: body.type, ...ref },
       })
       return NextResponse.json({ url: session.url })
     }
@@ -76,6 +113,7 @@ export async function POST(req: Request) {
         item_id: body.item_id ?? '',
         kind: body.type,
         items: (body.items || []).join(','),
+        ...ref,
       },
     })
     return NextResponse.json({ url: session.url })

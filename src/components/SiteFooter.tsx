@@ -4,6 +4,17 @@ const ROLES = ['CEO', 'CFO', 'CTO', 'COO', 'CRO', 'CMO', 'CHRO', 'CISO']
 
 const COLUMNS = [
   {
+    title: 'The Suite',
+    links: [
+      { label: 'All-Access', href: '/all-access' },
+      { label: 'Cross-App Stacks', href: '/stacks' },
+      { label: 'Token Wallet', href: '/wallet' },
+      { label: 'Crimson Concierge', href: '/concierge' },
+      { label: 'Workflows', href: '/workflows' },
+      { label: 'Refer & Earn', href: '/refer' },
+    ],
+  },
+  {
     title: 'The Bench',
     links: ROLES.map((r) => ({ label: `Fractional ${r}`, href: `/bench/${r.toLowerCase()}` })),
   },

@@ -8,6 +8,8 @@ export default function BuyButton({
   name,
   amount,
   items,
+  plan,
+  bundleId,
   className,
   children,
 }: {
@@ -15,15 +17,23 @@ export default function BuyButton({
   itemId?: string
   /** For one-time toolkits: the product name shown at Stripe checkout. */
   name?: string
-  /** For one-time toolkits: exact price in cents (so it charges the real price). */
+  /** For one-time toolkits / token packs: exact price in cents. */
   amount?: number
-  /** For bundles: member product ids to grant on purchase. */
+  /** For digital-product bundles: member product ids to grant on purchase. */
   items?: string[]
+  /** For subscription plans (all-access tiers): the tier id, e.g. 'pro'. */
+  plan?: string
+  /** For cross-app stacks: the stack id, e.g. 'founder-stack'. */
+  bundleId?: string
   className?: string
   children: React.ReactNode
 }) {
   return (
-    <button type="button" onClick={() => startCheckout(type, { itemId, name, amount, items })} className={className}>
+    <button
+      type="button"
+      onClick={() => startCheckout(type, { itemId, name, amount, items, plan, bundleId })}
+      className={className}
+    >
       {children}
     </button>
   )

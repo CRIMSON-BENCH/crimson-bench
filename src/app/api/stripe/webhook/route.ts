@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
+import { tokenPackByCatalogId } from '@/lib/tokens'
+import { creditWallet } from '@/lib/wallet-credit'
 import { APP_ID } from '@/lib/app'
 
 export const runtime = 'nodejs'
@@ -47,6 +49,18 @@ async function recordPurchase(userId: string, productId: string, sessionId: stri
     )
 }
 
+/** Portfolio referral attribution (§3.10) — idempotent on the session id. */
+async function recordReferral(referredUserId: string, code: string, sessionId: string) {
+  const sb = supabase()
+  if (!sb) return
+  await sb
+    .from('referrals')
+    .upsert(
+      { referred_user_id: referredUserId, code, app_id: APP_ID, stripe_session_id: sessionId },
+      { onConflict: 'stripe_session_id' }
+    )
+}
+
 const iso = (unixSeconds: number | null | undefined) =>
   unixSeconds ? new Date(unixSeconds * 1000).toISOString() : null
 
@@ -82,7 +96,11 @@ export async function POST(req: Request) {
     if (event.type === 'checkout.session.completed') {
       const s = event.data.object as Stripe.Checkout.Session
       const userId = s.client_reference_id
+      const referralCode = (s.metadata?.referral_code as string) || ''
+      if (userId && referralCode) await recordReferral(userId, referralCode, s.id)
       if (s.mode === 'subscription' && s.subscription && userId) {
+        // All-access membership OR a cross-app stack — plan is the tier id or the stack id;
+        // the suite resolver maps either to the member apps (consumed by every sibling app).
         const sub = await stripe.subscriptions.retrieve(s.subscription as string)
         await setEntitlement(userId, true, (s.metadata?.plan as string) || 'pro', {
           currentPeriodEnd: iso(subPeriodEnd(sub)),
@@ -92,6 +110,11 @@ export async function POST(req: Request) {
         // One-time purchase → grant the specific product (idempotent on session id).
         const productId = (s.metadata?.item_id as string) || ''
         if (productId) await recordPurchase(userId, productId, s.id)
+        // Token pack → credit the shared wallet (balance spends across every app).
+        if ((s.metadata?.kind as string) === 'tokens' && productId) {
+          const pack = tokenPackByCatalogId(productId)
+          if (pack) await creditWallet({ userId, tokens: pack.tokens, ref: s.id })
+        }
       }
     } else if (event.type === 'customer.subscription.updated') {
       const sub = event.data.object as Stripe.Subscription

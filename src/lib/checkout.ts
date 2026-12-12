@@ -5,15 +5,34 @@
 export type CheckoutType =
   | 'subscription_monthly'
   | 'subscription_annual'
+  | 'bundle_monthly'
+  | 'bundle_annual'
+  | 'tokens'
   | 'sim_3pack'
   | 'company_model'
   | 'toolkit'
 
+/** Read the portfolio referral code the hub stored (?ref= → cookie), to attribute a purchase. */
+function readReferralCookie(): string | undefined {
+  if (typeof document === 'undefined') return undefined
+  const m = document.cookie.match(/(?:^|;\s*)cb_ref=([^;]+)/)
+  return m ? decodeURIComponent(m[1]) : undefined
+}
+
 /** Start a Stripe Checkout for the given purchase. Redirects to Stripe (or /contact when
- *  Stripe isn't live yet). For one-time toolkits, pass name + amount (in cents). */
+ *  Stripe isn't live yet). For one-time toolkits, pass name + amount (in cents). For stacks,
+ *  pass bundleId; for token packs, pass itemId + amount. */
 export async function startCheckout(
   type: CheckoutType,
-  opts: { itemId?: string; name?: string; amount?: number; items?: string[]; plan?: string } = {}
+  opts: {
+    itemId?: string
+    name?: string
+    amount?: number
+    items?: string[]
+    plan?: string
+    bundleId?: string
+    ref?: string
+  } = {}
 ): Promise<void> {
   try {
     const res = await fetch('/api/stripe/checkout', {
@@ -26,6 +45,8 @@ export async function startCheckout(
         amount: opts.amount,
         items: opts.items,
         plan: opts.plan,
+        bundle_id: opts.bundleId,
+        ref: opts.ref ?? readReferralCookie(),
         return_origin: window.location.origin,
       }),
     })
