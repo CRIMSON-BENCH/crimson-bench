@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getAgent, allAgentSlugs } from '@/lib/agents'
 import AgentRunner from '@/components/AgentRunner'
+import AgentConnect from '@/components/AgentConnect'
 import { productLd, faqLd, breadcrumbLd, jsonLdString } from '@crimson-bench/core/seo'
 
 export function generateStaticParams() {
@@ -74,6 +75,13 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
         <section className="mb-10">
           <AgentRunner slug={agent.slug} inputLabel={agent.inputLabel} inputPlaceholder={agent.inputPlaceholder} />
         </section>
+
+        <AgentConnect
+          agentName={agent.name}
+          toolName={`agent_${agent.slug.replace(/-/g, '_')}`}
+          mcp={agent.mcp}
+          plugin={agent.plugin}
+        />
 
         <div className="grid md:grid-cols-2 gap-10 mb-12">
           <section>
