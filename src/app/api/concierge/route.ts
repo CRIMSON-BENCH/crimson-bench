@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { meteredGenerate, isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError, WalletNotConfiguredError } from '@crimson-bench/core/wallet'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
 import { aiPausedForApp } from '@/lib/ai-guard'
@@ -81,7 +82,7 @@ export async function POST(req: Request) {
   if (!isClaudeConfigured()) return NextResponse.json({ unconfigured: true, ...preview(input) })
 
   try {
-    const out = await meteredGenerate<ConciergePlan>({
+    const out = await meteredRun<ConciergePlan>({
       tier: 'standard',
       userId,
       feature: 'concierge',

@@ -106,3 +106,23 @@ alter table public.purchases      enable row level security;
 alter table public.leads          enable row level security;
 alter table public.referrals      enable row level security;
 -- No policies on purpose: anon/authenticated get no access; the service role bypasses RLS.
+
+-- ---------------------------------------------------------------------------
+-- ai_usage: cross-app metered-AI spend ledger. One row per paid AI call, from
+-- any of the seven apps, keyed by (user_id, app_id). The mothership wallet reads
+-- it back as the portfolio-wide burn dashboard. Service-role writes only.
+-- ---------------------------------------------------------------------------
+create table if not exists public.ai_usage (
+  id         uuid primary key default gen_random_uuid(),
+  app_id     text not null,
+  user_id    text not null,
+  feature    text not null,
+  model      text,
+  tokens     integer not null default 0,
+  ref        text,
+  created_at timestamptz not null default now()
+);
+create index if not exists ai_usage_user_time_idx on public.ai_usage (user_id, created_at desc);
+create index if not exists ai_usage_app_idx on public.ai_usage (app_id);
+alter table public.ai_usage enable row level security;
+-- No public policy: reachable only via the service role (server-side), like the rest of the schema.
