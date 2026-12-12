@@ -7,10 +7,10 @@ const nextConfig: NextConfig = {
   // `trailingSlash` is kept so already-indexed URLs (…/path/) don't move.
   trailingSlash: true,
   images: { unoptimized: true },
-  // The repo's legacy .eslintrc.json cannot be loaded by ESLint 9 during `next build`
-  // ("Failed to load config next/core-web-vitals"). Type-checking (tsc) still runs in the
-  // build; linting is a separate step. This unblocks the production build.
-  eslint: { ignoreDuringBuilds: true },
+  // ESLint 9 flat config (eslint.config.mjs, FlatCompat → next/core-web-vitals) restores the
+  // lint gate: `next build` lints and fails on errors. The codebase is clean (187 files, 0
+  // problems); the multi-MB generated data modules are ignored in the ESLint config.
+  eslint: { ignoreDuringBuilds: false },
 }
 
 export default nextConfig
