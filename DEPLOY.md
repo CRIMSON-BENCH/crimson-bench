@@ -1,36 +1,79 @@
-# Deploying The Crimson Bench
+# Deploying The Crimson Bench (v2)
 
-The public site is this Next.js repo (`CRIMSON-BENCH/crimson-bench`). Lovable/Supabase is the
-backend (login, account, Stripe, AI). Deploy the site to Vercel and point the domain at it.
+The Crimson Bench is a standard **Next.js (App Router)** app on **Vercel** — the canonical
+Crimson Bench V2 stack (BUILD-SPEC §1). It is the portfolio **mothership** and the shared
+**Clerk SSO root** (`CB_SSO_ORG_ID`), so it deploys before the other six apps go live.
+There is **no external backend dependency** — auth (Clerk), payments (Stripe), AI (Claude via
+`@crimson-bench/core/ai`), storage (Vercel Blob) and the DB (Supabase) are all first-party.
 
-## 1. Import the RIGHT repo on Vercel
-- New Project → Import Git Repository → **`CRIMSON-BENCH/crimson-bench`** (NOT PolySimOS).
-- Framework preset: **Next.js** (auto-detected).
-- Root Directory: **`./`** (repo root).
-- Build command / output: leave defaults. `next.config` uses `output: 'export'`, so Vercel serves
-  the static `out/` automatically. No overrides needed.
+The app builds and serves with none of the env vars set (auth/AI/checkout degrade to graceful
+"coming soon" / `/contact` fallbacks). Each subsystem turns on as its keys are added.
 
-## 2. Environment variables (optional — add now or later)
-In the Vercel project → Settings → Environment Variables (see `.env.example`):
-- `NEXT_PUBLIC_AI_ENDPOINT` = Lovable `ai-analysis` function URL (from Lovable Prompt 4).
-- `NEXT_PUBLIC_CHECKOUT_ENDPOINT` = Lovable `create-checkout` function URL (from Lovable Prompt 2).
+## Build
 
-Without these, the site still deploys fine: AI shows a "coming soon" note and Buy buttons fall back
-to `/contact`. Set them once Lovable gives you the URLs, then redeploy.
+- Framework: Next.js (server runtime; SEO pages are SSG/ISR). Build: `npm run build`.
+- `@crimson-bench/core` installs from **GitHub Packages** — Vercel needs `GITHUB_TOKEN` with
+  `read:packages` (see `.npmrc`). Node 20+.
 
-## 3. Domain
-- In Vercel → Settings → Domains, add `crimsonbench.com` and `www.crimsonbench.com`.
-- Update your domain's DNS to Vercel (Vercel shows the exact records). This moves the apex/www
-  off the old Lovable app.
-- Put the Lovable app on a subdomain — e.g. `app.crimsonbench.com` — for login / account / checkout.
+## App id
 
-## 4. After deploy — tell Claude
-Once it's live and you have the Lovable function URLs, share them and Claude will:
-- confirm the AI + checkout endpoints resolve,
-- wire the entitlement bridge (Supabase session → `cb_pro` so gated simulators unlock),
-- spot-check the purchase + download flows.
+`NEXT_PUBLIC_APP_ID=cb`
 
-## Notes
-- The paid deliverable files (`crimson-bench-deliverables/`) are NOT in this repo. They live in the
-  private Supabase Storage bucket and are served via signed URLs (Lovable Prompt 3).
-- Everything here is static (`output: 'export'`), so any static host works; Vercel is simplest.
+## Vercel environment variables
+
+### App identity
+- `NEXT_PUBLIC_APP_ID=cb`
+
+### Clerk — auth + shared SSO org (this app roots it)
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+- `CLERK_SECRET_KEY`
+- `CB_SSO_ORG_ID` — the ONE shared Clerk org the other six apps federate into
+- `CB_OWNER_USER_IDS` — comma-separated Clerk user ids allowed into `/command`
+
+### Stripe — payments (§3.4 catalog, monthly + annual −20%)
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+
+### AI — Claude, metered (§3.3)
+- `ANTHROPIC_API_KEY`
+- `CB_TOKEN_WALLET_URL`
+- `CB_WALLET_SERVICE_TOKEN`
+
+### Storage — Vercel Blob (signed paid-asset downloads, §3.5)
+- `BLOB_READ_WRITE_TOKEN`
+
+### Database — Supabase (DB only; auth is Clerk)
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `DATABASE_URL` (pooled), `DIRECT_URL` (migrations)
+
+### Packages / CI
+- `GITHUB_TOKEN` — `read:packages`, so Vercel installs `@crimson-bench/core`
+
+### Optional
+- `VERCEL_ANALYTICS_TOKEN` — Command Center traffic panel
+- `NEXT_PUBLIC_HERO_VIDEO_URL`, `NEXT_PUBLIC_HERO_POSTER_URL` — hero film
+- `NEXT_PUBLIC_CONTACT_ENDPOINT` / `NEXT_PUBLIC_SUBSCRIBE_ENDPOINT` — override the first-party `/api/contact`
+
+## Supabase tables (shared project `cgdzcmehbqlngrqcorxg`)
+
+The 6 operational tables — `legal_consents`, `entitlements`, `app_flags`, `api_keys`
+(hash-based), `purchases`, `leads` — are defined in **`db/schema.sql`** (app_id-scoped, RLS on,
+server-only via the service role). Apply that file to the shared project. Requires
+`SUPABASE_SERVICE_ROLE_KEY`; the anon key cannot read/write these tables. Routes fail closed
+until the tables exist.
+
+## Catalog
+
+Run `npx tsx -r tsconfig-paths/register scripts/seed-stripe-catalog.ts` (dry-run) to preview the
+manifest; `--create` (with `STRIPE_SECRET_KEY`) stands up the subscription tiers. The ~17K bulk
+product catalog is a separate owner-run job gated on SEO cluster approval.
+
+## Native / desktop targets
+
+- Mobile: `capacitor.config.json` — `npx cap add ios`, `npx cap add android`, `npx cap sync`.
+- Desktop: `desktop/` is a Tauri v2 project — `cd desktop && npm run tauri build`.
+Store assets: see `store-assets/README.md`. Do not submit without owner sign-off.

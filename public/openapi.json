@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "The Crimson Bench API",
+    "version": "1.0.0",
+    "description": "Operator AI agents and company-building tools. Running an agent meters against the API key's owning user token wallet."
+  },
+  "servers": [{ "url": "https://www.crimsonbench.com" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "description": "A Crimson Bench API key (cb_...)." }
+    }
+  },
+  "paths": {
+    "/api/v1/agents": {
+      "get": {
+        "operationId": "listAgents",
+        "summary": "List available agents",
+        "responses": {
+          "200": {
+            "description": "The agent catalog",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "agents": { "type": "array", "items": { "type": "object" } } } } } }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/run": {
+      "post": {
+        "operationId": "runAgent",
+        "summary": "Run an agent on your input (metered)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["slug", "input"],
+                "properties": {
+                  "slug": { "type": "string", "description": "Agent slug, e.g. fractional-cfo" },
+                  "input": { "type": "string", "description": "Your scenario / data" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "The agent output", "content": { "application/json": { "schema": { "type": "object", "properties": { "output": { "type": "string" }, "model": { "type": "string" }, "tokensCharged": { "type": "number" } } } } } },
+          "401": { "description": "Invalid API key" },
+          "402": { "description": "Insufficient tokens" },
+          "503": { "description": "AI not configured or paused" }
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { getProToolById } from '@/lib/pro-tools'
 import { downloadResults, requestAIAnalysis } from '@/lib/tool-actions'
 import { TOOLKIT_PRO_URL } from '@/lib/entitlement'
+import AiDisclaimer from '@/components/AiDisclaimer'
 
 export default function ProToolRunner({ id, locked = false }: { id: string; locked?: boolean }) {
   const tool = getProToolById(id)
@@ -34,7 +35,7 @@ export default function ProToolRunner({ id, locked = false }: { id: string; lock
     setAiState('loading'); setAiText('')
     try {
       const results = Object.fromEntries(result.metrics.map(m => [m.label, m.value]))
-      const text = await requestAIAnalysis({ tool: tool.name, inputs: vals, results })
+      const text = await requestAIAnalysis({ tool: tool.name, inputs: vals, results, tier: 'pro' })
       if (!text) setAiState('soon'); else { setAiText(text); setAiState('idle') }
     } catch { setAiState('error') }
   }
@@ -155,6 +156,7 @@ export default function ProToolRunner({ id, locked = false }: { id: string; lock
           )}
           {aiState === 'error' && <p className="text-sm text-red-600">Couldn&apos;t reach the AI service. Try again in a moment.</p>}
           {aiText && <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{aiText}</p>}
+          {aiText && <AiDisclaimer className="mt-3" />}
         </div>
       )}
     </div>

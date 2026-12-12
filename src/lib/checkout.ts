@@ -1,40 +1,60 @@
-// Checkout seam. Set NEXT_PUBLIC_CHECKOUT_ENDPOINT in the deploy env to the Lovable/
-// Supabase `create-checkout` function URL. When unset, buttons fall back to /contact.
-
-export const CHECKOUT_ENDPOINT = process.env.NEXT_PUBLIC_CHECKOUT_ENDPOINT || ''
+// Checkout seam → the app's own Stripe route (/api/stripe/checkout), which uses
+// @crimson-bench/core/stripe. When Stripe isn't configured the route returns { url: null }
+// and buttons fall back to /contact (preserving the pre-Stripe UX).
 
 export type CheckoutType =
   | 'subscription_monthly'
   | 'subscription_annual'
+  | 'bundle_monthly'
+  | 'bundle_annual'
+  | 'tokens'
   | 'sim_3pack'
   | 'company_model'
   | 'toolkit'
 
-/** Start a Stripe Checkout for the given purchase. Redirects to Stripe (or /contact if
- *  no endpoint is configured yet). The Lovable function should return { url }.
- *  For one-time toolkits, pass name + amount (in cents) so it charges the exact price. */
+/** Read the portfolio referral code the hub stored (?ref= → cookie), to attribute a purchase. */
+function readReferralCookie(): string | undefined {
+  if (typeof document === 'undefined') return undefined
+  const m = document.cookie.match(/(?:^|;\s*)cb_ref=([^;]+)/)
+  return m ? decodeURIComponent(m[1]) : undefined
+}
+
+/** Start a Stripe Checkout for the given purchase. Redirects to Stripe (or /contact when
+ *  Stripe isn't live yet). For one-time toolkits, pass name + amount (in cents). For stacks,
+ *  pass bundleId; for token packs, pass itemId + amount. */
 export async function startCheckout(
   type: CheckoutType,
-  opts: { itemId?: string; name?: string; amount?: number; items?: string[] } = {}
+  opts: {
+    itemId?: string
+    name?: string
+    amount?: number
+    items?: string[]
+    plan?: string
+    bundleId?: string
+    ref?: string
+  } = {}
 ): Promise<void> {
-  if (!CHECKOUT_ENDPOINT) { window.location.href = '/contact'; return }
   try {
-    const res = await fetch(CHECKOUT_ENDPOINT, {
+    const res = await fetch('/api/stripe/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
       body: JSON.stringify({
         type,
         item_id: opts.itemId,
         name: opts.name,
         amount: opts.amount,
-        // For bundles: the member product ids the webhook should grant on purchase.
         items: opts.items,
+        plan: opts.plan,
+        bundle_id: opts.bundleId,
+        ref: opts.ref ?? readReferralCookie(),
         return_origin: window.location.origin,
       }),
     })
     const data = await res.json().catch(() => null)
-    if (data && data.url) { window.location.href = data.url; return }
+    if (data && data.url) {
+      window.location.href = data.url
+      return
+    }
     window.location.href = '/contact'
   } catch {
     window.location.href = '/contact'
