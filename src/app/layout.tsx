@@ -7,10 +7,10 @@ import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import ConsentRecorder from '@/components/ConsentRecorder'
 import EntitlementSync from '@/components/EntitlementSync'
-import { CLERK_ENABLED } from '@/lib/app'
+import { CLERK_ENABLED, SITE_URL } from '@/lib/app'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.crimsonbench.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'The Crimson Bench — Ivy League Executive Deployment',
     template: '%s | The Crimson Bench',
