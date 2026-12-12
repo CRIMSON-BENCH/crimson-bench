@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { TIERS, tierYearlyCents, type Tier } from '@/lib/catalog'
 import { startCheckout } from '@/lib/checkout'
+import PurchaseTerms from '@/components/PurchaseTerms'
 
 function monthlyDisplay(tier: Tier, billing: 'monthly' | 'annual'): string {
   if (tier.monthlyUsd === null) return 'Custom'
@@ -71,7 +72,7 @@ export default function PlansClient() {
                 <a href="/contact" className="mt-6 inline-flex justify-center rounded-lg px-4 py-2.5 text-sm font-medium bg-slate-900 hover:bg-slate-700 text-white dark:bg-white dark:hover:bg-slate-200 dark:text-slate-900">Contact sales</a>
               ) : (
                 <button
-                  onClick={() => startCheckout(billing === 'annual' ? 'subscription_annual' : 'subscription_monthly', { plan: t.id })}
+                  onClick={() => startCheckout(billing === 'annual' ? 'subscription_annual' : 'subscription_monthly', { plan: t.id, consent: true })}
                   className={`mt-6 inline-flex justify-center rounded-lg px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${highlight ? 'bg-brand-600 hover:bg-brand-700 text-white' : 'bg-slate-900 hover:bg-slate-700 text-white dark:bg-white dark:hover:bg-slate-200 dark:text-slate-900'}`}
                 >
                   Choose {t.name}
@@ -84,6 +85,7 @@ export default function PlansClient() {
       <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
         Larger AI features are token-metered on top of your plan — you only pay for the AI you run.
       </p>
+      <PurchaseTerms className="mt-3 text-center" />
     </div>
   )
 }

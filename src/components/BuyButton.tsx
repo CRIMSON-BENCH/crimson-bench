@@ -31,7 +31,7 @@ export default function BuyButton({
   return (
     <button
       type="button"
-      onClick={() => startCheckout(type, { itemId, name, amount, items, plan, bundleId })}
+      onClick={() => startCheckout(type, { itemId, name, amount, items, plan, bundleId, consent: true })}
       className={className}
     >
       {children}

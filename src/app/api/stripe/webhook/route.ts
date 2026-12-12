@@ -130,11 +130,16 @@ export async function POST(req: Request) {
         // One-time purchase → grant the specific product (idempotent on session id).
         const productId = (s.metadata?.item_id as string) || ''
         if (productId) await recordPurchase(userId, productId, s.id)
-        // Token pack → credit the shared wallet (balance spends across every app).
+        // Token pack → credit the shared wallet (balance spends across every app). Idempotent on
+        // the Stripe payment-intent id so a replayed webhook never double-credits.
         const isTokens = (s.metadata?.kind as string) === 'tokens'
         if (isTokens && productId) {
           const pack = tokenPackByCatalogId(productId)
-          if (pack) await creditWallet({ userId, tokens: pack.tokens, ref: s.id })
+          const creditRef =
+            typeof s.payment_intent === 'string'
+              ? s.payment_intent
+              : s.payment_intent?.id ?? s.id
+          if (pack) await creditWallet({ userId, tokens: pack.tokens, ref: creditRef })
         }
         // Purchase receipt (CB-EMAIL-CATALOG §2.1) — also the token-wallet top-up confirmation
         // for token-pack purchases (§5.7). Idempotent on the Stripe event id (replay-safe).

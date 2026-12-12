@@ -15,9 +15,10 @@ create table if not exists public.legal_consents (
   id          bigint generated always as identity primary key,
   user_id     text not null,
   app_id      text not null,
-  kind        text not null default 'signup' check (kind in ('signup', 'parental')),
+  kind        text not null default 'signup' check (kind in ('signup', 'parental', 'purchase')),
   version     text not null,
   accepted_at timestamptz not null default now(),
+  ref         text,  -- for kind 'purchase': the order/clickwrap reference the acceptance is tied to
   ip          text,
   user_agent  text,
   created_at  timestamptz not null default now()
