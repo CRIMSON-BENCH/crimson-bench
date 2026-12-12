@@ -4,6 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb'
 import CTABlock from '@/components/CTABlock'
 import { PORTFOLIO_APPS, crossAppUrl, APP_ID } from '@/lib/app'
 import { SUITE_BUNDLES, bundleMonthlyUsd } from '@/lib/suite-bundles'
+import RecommendedNext from '@/components/RecommendedNext'
 
 export const metadata: Metadata = {
   title: 'The Suite — One Bench, Seven Apps, One Wallet',
@@ -41,6 +42,9 @@ export default function SuitePage() {
             <Link href="/all-access" className="btn-crimson py-3 px-7 text-sm">See All-Access →</Link>
             <Link href="/concierge" className="py-3 px-7 text-sm border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#B01C24]">
               Ask the Concierge
+            </Link>
+            <Link href="/account" className="py-3 px-7 text-sm border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#B01C24]">
+              Your portfolio
             </Link>
           </div>
         </div>
@@ -120,6 +124,12 @@ export default function SuitePage() {
           Share one link, earn across all of them — <Link href="/refer" className="text-[#B01C24] underline">refer &amp; earn</Link>.
         </p>
       </section>
+
+      <RecommendedNext
+        ownedIds={[]}
+        heading="Not sure where to start?"
+        intro="A strong starting point for most founders — sign in for picks tailored to what you already run."
+      />
 
       <CTABlock />
     </>
