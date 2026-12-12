@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Suite layer — the cross-app hub, membership, stacks, wallet, concierge, workflows
   entries.push(
     url('/suite', 0.9, 'weekly'),
+    url('/network', 0.7, 'monthly'),
     url('/all-access', 0.9, 'weekly'),
     url('/stacks', 0.8, 'weekly'),
     url('/wallet', 0.7, 'monthly'),
