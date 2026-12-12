@@ -1,21 +1,43 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { getProToolById } from '@/lib/pro-tools'
+import { useEffect, useMemo, useState } from 'react'
+import type { ProTool } from '@/lib/pro-tools'
 import { downloadResults, requestAIAnalysis } from '@/lib/tool-actions'
 import { TOOLKIT_PRO_URL } from '@/lib/entitlement'
 import AiDisclaimer from '@/components/AiDisclaimer'
 
+// The Toolkit Pro catalog (501 simulators, ~139 kB) is loaded lazily, off this route's initial
+// JS: `import type` is erased at compile time, and the runtime `import('@/lib/pro-tools')` below
+// becomes a separate async chunk fetched only when the runner mounts. The page shell paints
+// first, then the simulator hydrates — compute still runs instantly client-side once loaded.
 export default function ProToolRunner({ id, locked = false }: { id: string; locked?: boolean }) {
-  const tool = getProToolById(id)
-  const [vals, setVals] = useState<Record<string, number>>(
-    () => Object.fromEntries((tool?.inputs ?? []).map(i => [i.key, i.default]))
-  )
+  const [tool, setTool] = useState<ProTool | null>(null)
+  const [vals, setVals] = useState<Record<string, number>>({})
   const [aiText, setAiText] = useState('')
   const [aiState, setAiState] = useState<'idle' | 'loading' | 'soon' | 'error'>('idle')
 
+  useEffect(() => {
+    let live = true
+    import('@/lib/pro-tools').then((m) => {
+      if (!live) return
+      const t = m.getProToolById(id) ?? null
+      setTool(t)
+      if (t) setVals(Object.fromEntries(t.inputs.map((i) => [i.key, i.default])))
+    })
+    return () => {
+      live = false
+    }
+  }, [id])
+
   const result = useMemo(() => (tool ? tool.compute(vals) : null), [tool, vals])
-  if (!tool || !result) return null
+
+  if (!tool || !result) {
+    return (
+      <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-8 text-center">
+        <p className="font-mono text-xs tracking-widest uppercase text-slate-400">Loading simulator…</p>
+      </div>
+    )
+  }
 
   const visibleRows = locked ? result.rows.slice(0, 2) : result.rows
   const hiddenRows = locked ? result.rows.slice(2) : []
