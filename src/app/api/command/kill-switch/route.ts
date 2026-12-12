@@ -15,7 +15,9 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: 'not_authenticated' }, { status: 401 })
   }
-  if (OWNER_USER_IDS.length > 0 && !OWNER_USER_IDS.includes(userId)) {
+  // Fail-closed, matching the Command Center page layer: when CB_OWNER_USER_IDS is unset the
+  // kill-switch is locked for everyone (an empty owner list authorizes no one), never open.
+  if (OWNER_USER_IDS.length === 0 || !OWNER_USER_IDS.includes(userId)) {
     return NextResponse.json({ ok: false, error: 'not_authorized' }, { status: 403 })
   }
 
