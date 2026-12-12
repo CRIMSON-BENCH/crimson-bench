@@ -9,7 +9,6 @@ import {
   routeIntent,
   capabilityFor,
   deepLink,
-  executeCapability,
   adapterFor,
 } from '@/lib/cross-app'
 
@@ -34,6 +33,7 @@ function resolveSteps(steps: PlanStep[]) {
     const cap = capabilityFor(s.appId, s.capabilityKey)
     return {
       appId: s.appId,
+      capabilityKey: s.capabilityKey,
       appName: adapter?.name ?? s.appId,
       capability: cap?.label ?? s.capabilityKey,
       why: s.why,
@@ -96,25 +96,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ summary: out.text, steps: [], tokensCharged: out.tokensCharged })
     }
 
-    // Full cross-app execution: run the primary step where its app is live; otherwise the
-    // resolved steps carry deep links so the user continues in the right app.
-    let executed: unknown = null
-    const primary = plan.steps.find((s) => s.appId === plan.primaryAppId) ?? plan.steps[0]
-    if (primary) {
-      const result = await executeCapability({
-        appId: primary.appId,
-        capabilityKey: primary.capabilityKey,
-        input,
-        userId,
-        campaign: 'concierge',
-      })
-      if (result.executed) executed = result.result
-    }
-
+    // Return the plan; execution is explicit and per-step (POST /api/concierge/run), so the
+    // user reviews the orchestration, then runs each step live (hub in-process, siblings over
+    // their wired API) or follows the deep link. No surprise spend from a single auto-run.
     return NextResponse.json({
       summary: plan.summary,
+      primaryAppId: plan.primaryAppId,
       steps: resolveSteps(plan.steps),
-      executed,
       tokensCharged: out.tokensCharged,
       model: out.model,
     })
