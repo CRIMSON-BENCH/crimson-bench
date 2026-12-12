@@ -4,6 +4,8 @@ import { createClient } from '@supabase/supabase-js'
 import { tokenPackByCatalogId } from '@/lib/tokens'
 import { creditWallet } from '@/lib/wallet-credit'
 import { APP_ID } from '@/lib/app'
+import { sendReceipt, sendSubscriptionWelcome, sendPaymentFailed, fmtAmount } from '@/lib/email'
+import type { ReceiptLineItem } from '@crimson-bench/core/email'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -111,9 +113,45 @@ export async function POST(req: Request) {
         const productId = (s.metadata?.item_id as string) || ''
         if (productId) await recordPurchase(userId, productId, s.id)
         // Token pack → credit the shared wallet (balance spends across every app).
-        if ((s.metadata?.kind as string) === 'tokens' && productId) {
+        const isTokens = (s.metadata?.kind as string) === 'tokens'
+        if (isTokens && productId) {
           const pack = tokenPackByCatalogId(productId)
           if (pack) await creditWallet({ userId, tokens: pack.tokens, ref: s.id })
+        }
+        // Purchase receipt (CB-EMAIL-CATALOG §2.1) — also the token-wallet top-up confirmation
+        // for token-pack purchases (§5.7). Idempotent on the Stripe event id (replay-safe).
+        const email = s.customer_details?.email || s.customer_email || ''
+        if (email) {
+          let items: ReceiptLineItem[] = []
+          try {
+            const li = await stripe.checkout.sessions.listLineItems(s.id, { limit: 50 })
+            items = li.data.map((it) => ({
+              name: it.description || 'Item',
+              quantity: it.quantity ?? 1,
+              amount: fmtAmount(it.amount_total, s.currency || 'usd'),
+            }))
+          } catch {
+            /* line items unavailable → synthesize one from the session total below */
+          }
+          if (items.length === 0) {
+            const pack = isTokens && productId ? tokenPackByCatalogId(productId) : null
+            items = [
+              {
+                name: pack ? `${pack.tokens.toLocaleString()} tokens` : productId || 'Purchase',
+                quantity: 1,
+                amount: fmtAmount(s.amount_total, s.currency || 'usd'),
+              },
+            ]
+          }
+          await sendReceipt({
+            to: email,
+            name: s.customer_details?.name || undefined,
+            orderId: s.id,
+            items,
+            total: fmtAmount(s.amount_total, s.currency || 'usd'),
+            currency: (s.currency || 'usd').toUpperCase(),
+            idempotencyKey: event.id,
+          })
         }
       }
     } else if (event.type === 'customer.subscription.updated') {
@@ -137,6 +175,34 @@ export async function POST(req: Request) {
       const sub = event.data.object as Stripe.Subscription
       const userId = (sub.metadata?.client_reference_id as string) || null
       if (userId) await setEntitlement(userId, false, 'free')
+    } else if (event.type === 'customer.subscription.created') {
+      // Membership/subscription welcome (CB-EMAIL-CATALOG §1.3). The subscription object carries
+      // no email, so resolve it from the customer. Idempotent on the Stripe event id.
+      const sub = event.data.object as Stripe.Subscription
+      let email = ''
+      let name: string | undefined
+      try {
+        const cust = await stripe.customers.retrieve(sub.customer as string)
+        if (cust && !(cust as { deleted?: boolean }).deleted) {
+          email = (cust as Stripe.Customer).email || ''
+          name = (cust as Stripe.Customer).name || undefined
+        }
+      } catch {
+        /* customer unreadable → skip the welcome */
+      }
+      if (email) await sendSubscriptionWelcome({ to: email, name, idempotencyKey: event.id })
+    } else if (event.type === 'invoice.payment_failed') {
+      // First, factual billing alert (CB-EMAIL-CATALOG §2.5). Idempotent on the Stripe event id.
+      const inv = event.data.object as Stripe.Invoice
+      const email = inv.customer_email || ''
+      if (email) {
+        await sendPaymentFailed({
+          to: email,
+          name: inv.customer_name || undefined,
+          amount: fmtAmount(inv.amount_due, inv.currency || 'usd'),
+          idempotencyKey: event.id,
+        })
+      }
     }
   } catch {
     // Swallow so Stripe retries; never 500 on a transient DB hiccup.
