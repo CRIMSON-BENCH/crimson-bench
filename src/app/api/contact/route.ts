@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { APP_ID } from '@/lib/app'
+import { sendLeadWelcome } from '@/lib/email'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -37,5 +38,14 @@ export async function POST(req: Request) {
   } catch {
     /* table may not exist yet; inquiry is still acknowledged */
   }
+
+  // Acknowledge the lead with a branded welcome (CB-EMAIL-CATALOG §1.1/§1.3); honours the opt-in
+  // flag (capture subscribes to the app's audience when subscribe is true). Never blocks the ack.
+  await sendLeadWelcome({
+    to: body.email,
+    name: body.firstName || undefined,
+    subscribe: !!body.subscribe,
+  })
+
   return NextResponse.json({ ok: true, stored })
 }
