@@ -125,6 +125,20 @@ export default function SuitePage() {
         </p>
       </section>
 
+      {/* Powered by Crimson Bench — partner front door (CB Network, preview) */}
+      <section className="border-y border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 py-12 px-6">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <p className="font-mono text-[10px] tracking-widest uppercase text-[#B01C24] mb-1">Powered by Crimson Bench</p>
+            <h2 className="font-serif text-2xl text-slate-900 dark:text-white">Build on the same rail the seven apps run on.</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
+              CB Network opens our SSO, shared wallet, billing, and distribution to outside AI-SaaS builders. Preview — join the partner waitlist.
+            </p>
+          </div>
+          <Link href="/network" className="btn-crimson py-3 px-7 text-sm whitespace-nowrap">Explore CB Network →</Link>
+        </div>
+      </section>
+
       <RecommendedNext
         ownedIds={[]}
         heading="Not sure where to start?"

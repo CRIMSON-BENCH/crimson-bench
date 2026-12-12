@@ -12,6 +12,7 @@ const COLUMNS = [
       { label: 'Crimson Concierge', href: '/concierge' },
       { label: 'Workflows', href: '/workflows' },
       { label: 'Refer & Earn', href: '/refer' },
+      { label: 'CB Network', href: '/network' },
     ],
   },
   {
