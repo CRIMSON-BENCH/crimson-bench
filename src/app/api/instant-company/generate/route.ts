@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { meteredGenerate, isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError, WalletNotConfiguredError } from '@crimson-bench/core/wallet'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
 import { getAgent } from '@/lib/agents'
@@ -73,7 +74,7 @@ export async function POST(req: Request) {
     const prompt = [`Business idea: ${idea}`, bt ? `Type: ${bt.name}` : '', `Category: ${category}`, 'Produce the starter kit.']
       .filter(Boolean)
       .join('\n')
-    const out = await meteredGenerate({
+    const out = await meteredRun({
       tier: 'standard',
       userId,
       feature: 'instant-company',

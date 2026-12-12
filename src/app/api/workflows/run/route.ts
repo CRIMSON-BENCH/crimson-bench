@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { meteredGenerate, isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError, WalletNotConfiguredError } from '@crimson-bench/core/wallet'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
 import { aiPausedForApp } from '@/lib/ai-guard'
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
       ...wf.steps.map((s, i) => `${i + 1}. [${s.appId}] ${s.label} — ${s.description}`),
       'Write a short, confident run plan tailored to the user context below: what to do at each step and what to carry forward between apps. No disclaimers.',
     ].join('\n')
-    const out = await meteredGenerate({
+    const out = await meteredRun({
       tier: 'standard',
       userId,
       feature: `workflow:${wf.slug}`,

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { meteredGenerate, isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { isClaudeConfigured, AiNotConfiguredError } from '@crimson-bench/core/ai'
+import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError, WalletNotConfiguredError } from '@crimson-bench/core/wallet'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
 import { getFractionalRole, SCOPER_SYSTEM_PROMPT } from '@/lib/fractional'
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
     const prompt = [`Situation: ${situation}`, role ? `Founder is leaning toward a fractional ${role.full}.` : '', 'Scope the engagement.']
       .filter(Boolean)
       .join('\n')
-    const out = await meteredGenerate({
+    const out = await meteredRun({
       tier: 'standard',
       userId,
       feature: 'fractional-scope',

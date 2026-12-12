@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { meteredGenerate, isClaudeConfigured } from '@crimson-bench/core/ai'
+import { isClaudeConfigured } from '@crimson-bench/core/ai'
+import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError } from '@crimson-bench/core/wallet'
 import { resolveApiKeyUser } from '@/lib/api-auth'
 import { aiPausedForApp } from '@/lib/ai-guard'
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
     if (await aiPausedForApp()) return NextResponse.json(rpcErr(id, -32000, 'AI is paused for this app'))
     if (!isClaudeConfigured()) return NextResponse.json(rpcErr(id, -32000, 'AI is not configured'))
     try {
-      const out = await meteredGenerate({ tier: 'standard', userId, feature: `mcp:${name}`, system, prompt: input, maxTokens: 900 })
+      const out = await meteredRun({ tier: 'standard', userId, feature: `mcp:${name}`, system, prompt: input, maxTokens: 900 })
       return NextResponse.json(rpc(id, { content: [{ type: 'text', text: out.text }] }))
     } catch (e) {
       if (e instanceof InsufficientTokensError) return NextResponse.json(rpcErr(id, -32002, 'Insufficient tokens'))
