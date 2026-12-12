@@ -34,6 +34,9 @@ export async function startCheckout(
     plan?: string
     bundleId?: string
     ref?: string
+    /** Per-purchase clickwrap acceptance — clicking a buy control accepts the Terms shown at the
+     *  purchase surface. The server requires this and records a versioned consent before Stripe. */
+    consent?: boolean
   } = {}
 ): Promise<void> {
   try {
@@ -49,6 +52,7 @@ export async function startCheckout(
         plan: opts.plan,
         bundle_id: opts.bundleId,
         ref: opts.ref ?? readReferralCookie(),
+        consent: opts.consent === true,
         return_origin: window.location.origin,
       }),
     })

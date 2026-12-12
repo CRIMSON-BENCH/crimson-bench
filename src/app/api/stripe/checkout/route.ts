@@ -6,6 +6,8 @@ import { planPriceKeys } from '@/lib/catalog'
 import { getSuiteBundle, bundleMonthlyCents, bundleYearlyCents } from '@/lib/suite-bundles'
 import { isValidReferralCode } from '@/lib/referral'
 import { APP_ID } from '@/lib/app'
+import { recordPurchaseConsent, CLICKWRAP_VERSION } from '@/lib/consent'
+import { randomUUID } from 'node:crypto'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -19,6 +21,7 @@ interface Body {
   plan?: string // subscription tier id (e.g. 'pro', 'business'); defaults to 'pro'
   bundle_id?: string // cross-app stack id (e.g. 'founder-stack')
   ref?: string // portfolio referral code (CB-XXXXXX)
+  consent?: boolean // per-purchase clickwrap acceptance (required)
   return_origin?: string
 }
 
@@ -41,6 +44,21 @@ export async function POST(req: Request) {
   const userId = await getAuthedUserId().catch(() => null)
   const referralCode = body.ref && isValidReferralCode(body.ref) ? body.ref : ''
   const ref: Record<string, string> = referralCode ? { referral_code: referralCode } : {}
+
+  // Per-purchase clickwrap (BUILD-SPEC §3.6): the buy control carries the acknowledgement; the
+  // server requires acceptance and records a versioned consent BEFORE creating the Stripe
+  // session. The consent ref is stamped on the session metadata so order ↔ consent are linkable.
+  if (body.consent !== true) {
+    return NextResponse.json({ error: 'consent_required' }, { status: 400 })
+  }
+  const consentRef = `cw_${randomUUID()}`
+  ref.clickwrap_ref = consentRef
+  ref.clickwrap_version = CLICKWRAP_VERSION
+  if (userId) {
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
+    const userAgent = req.headers.get('user-agent') || undefined
+    await recordPurchaseConsent({ userId, ref: consentRef, ip, userAgent })
+  }
 
   try {
     if (body.type === 'subscription_monthly' || body.type === 'subscription_annual') {
