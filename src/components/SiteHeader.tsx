@@ -2,12 +2,12 @@ import { CbNav } from '@crimson-bench/core/branding'
 import EcosystemBar from '@/components/EcosystemBar'
 
 const NAV_LINKS = [
+  { label: 'The Suite', href: '/suite' },
+  { label: 'Concierge', href: '/concierge' },
   { label: 'Start a Company', href: '/start-a-company' },
   { label: 'AI Agents', href: '/agents' },
   { label: 'Free Tools', href: '/tools' },
-  { label: 'Simulators', href: '/pro-tools' },
   { label: 'Toolkits', href: '/digital-products' },
-  { label: 'Company Models', href: '/enterprise' },
   { label: 'The Bench', href: '/bench' },
   { label: 'Insights', href: '/blog' },
 ]

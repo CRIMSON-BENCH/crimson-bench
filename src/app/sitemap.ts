@@ -10,6 +10,8 @@ import { getAllCompetitorSlugs } from '@/lib/competitors'
 import { PRODUCTS } from '@/lib/pricing'
 import { BLOG_ARTICLES } from '@/lib/blog'
 import { GLOSSARY_TERMS } from '@/lib/glossary'
+import { SUITE_BUNDLES } from '@/lib/suite-bundles'
+import { WORKFLOWS } from '@/lib/workflows'
 
 const BLOG_CATEGORIES = ['strategy', 'finance', 'technology', 'operations', 'people']
 const GLOSSARY_CATEGORIES = ['finance', 'strategy', 'operations', 'people', 'technology', 'legal', 'general']
@@ -44,6 +46,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url('/legal/privacy', 0.3, 'yearly'),
     url('/legal/terms', 0.3, 'yearly'),
   )
+
+  // Suite layer — the cross-app hub, membership, stacks, wallet, concierge, workflows
+  entries.push(
+    url('/suite', 0.9, 'weekly'),
+    url('/all-access', 0.9, 'weekly'),
+    url('/stacks', 0.8, 'weekly'),
+    url('/wallet', 0.7, 'monthly'),
+    url('/concierge', 0.8, 'weekly'),
+    url('/workflows', 0.8, 'weekly'),
+  )
+  for (const b of SUITE_BUNDLES) {
+    entries.push(url(`/stacks/${b.id}`, 0.7, 'monthly'))
+  }
+  for (const w of WORKFLOWS) {
+    entries.push(url(`/workflows/${w.slug}`, 0.7, 'monthly'))
+  }
 
   // Role pages
   for (const role of roles) {
