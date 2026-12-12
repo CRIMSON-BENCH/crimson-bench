@@ -48,8 +48,14 @@ export default async function CommandLayout({ children }: { children: React.Reac
     return <Locked reason="Sign in with the owner account to access the Command Center." signIn />
   }
 
-  const allowed = OWNER_USER_IDS.length === 0 || OWNER_USER_IDS.includes(userId)
-  if (!allowed) {
+  // Fail-closed: the Command Center stays locked until the owner allowlist is set.
+  // Never default-open to any signed-in user — CB_OWNER_USER_IDS is required.
+  if (OWNER_USER_IDS.length === 0) {
+    return (
+      <Locked reason="The Command Center is locked until the owner allowlist (CB_OWNER_USER_IDS) is set to the owner's Clerk user id(s)." />
+    )
+  }
+  if (!OWNER_USER_IDS.includes(userId)) {
     return <Locked reason="This account is not authorized for the Command Center." />
   }
 
@@ -61,11 +67,6 @@ export default async function CommandLayout({ children }: { children: React.Reac
           <h1 className="font-serif text-3xl text-slate-900 dark:text-white">Crimson Bench — Portfolio</h1>
         </div>
       </header>
-      {OWNER_USER_IDS.length === 0 && (
-        <div className="mb-6 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
-          Set <code className="font-mono">CB_OWNER_USER_IDS</code> (comma-separated Clerk user ids) to lock this to the owner. Any signed-in user can view it until you do.
-        </div>
-      )}
       {children}
     </div>
   )
