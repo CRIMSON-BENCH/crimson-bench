@@ -42,6 +42,23 @@ export default function AgentsPage() {
         </div>
       </section>
 
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40">
+        <div className="max-w-6xl mx-auto px-6 py-10 grid gap-5 sm:grid-cols-3">
+          <div>
+            <p className="font-mono text-[10px] tracking-widest uppercase text-[#B01C24] mb-1">Run in browser</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">Try any agent free (deterministic preview); live runs meter against your shared wallet.</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] tracking-widest uppercase text-[#B01C24] mb-1">MCP server</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">Call every agent as an MCP tool over JSON-RPC with one Bearer key — wire it into Claude or your own stack.</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] tracking-widest uppercase text-[#B01C24] mb-1">Claude plugin</p>
+            <p className="text-sm text-slate-600 dark:text-slate-300">Install as a Claude plugin and run the operator agents right where you work.</p>
+          </div>
+        </div>
+      </section>
+
       <div className="max-w-6xl mx-auto px-6 py-16 space-y-16">
         {AGENT_CATEGORIES.map((cat) => {
           const inCat = AGENTS.filter((a) => a.category === cat)
