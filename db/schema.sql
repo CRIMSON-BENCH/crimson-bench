@@ -84,6 +84,19 @@ create table if not exists public.leads (
 create index if not exists leads_email_idx on public.leads (email);
 create index if not exists leads_app_idx   on public.leads (app_id);
 
+-- 7. referrals — portfolio-wide referral attribution (§3.10). A purchase carrying a referral
+--    code (any app) records one row; code = the referrer's CB-XXXXXX. stripe_session_id is
+--    unique for webhook idempotency. The referrer is resolved from the code at payout time.
+create table if not exists public.referrals (
+  id                bigint generated always as identity primary key,
+  referred_user_id  text not null,
+  code              text not null,            -- referrer's portfolio code (CB-XXXXXX)
+  app_id            text not null,            -- app where the purchase happened
+  stripe_session_id text unique,
+  created_at        timestamptz not null default now()
+);
+create index if not exists referrals_code_idx on public.referrals (code);
+
 -- Lock the tables down: server-only via the service role (which bypasses RLS).
 alter table public.legal_consents enable row level security;
 alter table public.entitlements   enable row level security;
@@ -91,4 +104,5 @@ alter table public.app_flags      enable row level security;
 alter table public.api_keys       enable row level security;
 alter table public.purchases      enable row level security;
 alter table public.leads          enable row level security;
+alter table public.referrals      enable row level security;
 -- No policies on purpose: anon/authenticated get no access; the service role bypasses RLS.
