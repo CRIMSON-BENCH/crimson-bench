@@ -12,6 +12,56 @@
     }
   },
   "paths": {
+    "/api/v1": {
+      "get": {
+        "operationId": "apiIndex",
+        "summary": "API discovery root — endpoints, auth, and spec links",
+        "responses": {
+          "200": { "description": "API index", "content": { "application/json": { "schema": { "type": "object" } } } }
+        }
+      }
+    },
+    "/api/v1/tools": {
+      "get": {
+        "operationId": "listTools",
+        "summary": "List every runnable tool (agents + generators)",
+        "responses": {
+          "200": {
+            "description": "The tool catalog",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "tools": { "type": "array", "items": { "type": "object" } } } } } }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/run": {
+      "post": {
+        "operationId": "runTool",
+        "summary": "Run any tool (agent or generator) by name (metered)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["tool", "input"],
+                "properties": {
+                  "tool": { "type": "string", "description": "Tool name, e.g. agent_fractional_cfo or company_in_a_box" },
+                  "input": { "type": "string", "description": "Your scenario / data" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "The tool output", "content": { "application/json": { "schema": { "type": "object", "properties": { "output": { "type": "string" }, "model": { "type": "string" }, "tokensCharged": { "type": "number" } } } } } },
+          "401": { "description": "Invalid API key" },
+          "402": { "description": "Insufficient tokens" },
+          "404": { "description": "Unknown tool" },
+          "503": { "description": "AI not configured or paused" }
+        }
+      }
+    },
     "/api/v1/agents": {
       "get": {
         "operationId": "listAgents",

@@ -1,0 +1,14 @@
+{
+  "name": "the-crimson-bench",
+  "displayName": "The Crimson Bench",
+  "description": "Operator AI agents (fractional CFO, unit-economics, hiring, board deck, GTM, pricing, fundraising, ops, compliance) and company-building generators (Company-in-a-Box, Instant Company, fractional scope), metered against your token wallet.",
+  "transport": "http",
+  "url": "https://www.crimsonbench.com/api/mcp",
+  "protocolVersion": "2024-11-05",
+  "auth": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "A Crimson Bench API key (cb_...). Usage meters against the key owner's token wallet."
+  },
+  "documentation": "https://www.crimsonbench.com/developers"
+}

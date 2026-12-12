@@ -4,47 +4,29 @@ import { meteredRun } from '@/lib/metered'
 import { InsufficientTokensError } from '@crimson-bench/core/wallet'
 import { resolveApiKeyUser } from '@/lib/api-auth'
 import { aiPausedForApp } from '@/lib/ai-guard'
-import { AGENTS, getAgent } from '@/lib/agents'
-import { CIB_SYSTEM_PROMPT } from '@/lib/company-in-a-box'
-import { INSTANT_COMPANY_SYSTEM_PROMPT } from '@/lib/instant-company'
-import { SCOPER_SYSTEM_PROMPT } from '@/lib/fractional'
+import { toolCatalog, getToolSystem } from '@/lib/api-tools'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 // MCP server (BUILD-SPEC §3.9): JSON-RPC 2.0 over HTTP exposing every Crimson Bench agent +
 // the Company-in-a-Box / Instant-Company / fractional-scope generators as tools. tools/call
-// runs metered Claude against the Bearer API key's owning user (same wallet as the app).
+// runs metered Claude against the Bearer API key's owning user (same wallet as the app). Tools
+// and their system prompts come from the shared registry (@/lib/tools), the same source the
+// REST /api/v1/tools surface uses — so MCP and REST never drift.
 
 const PROTOCOL = '2024-11-05'
 
-function toolDef(name: string, description: string, inputDesc: string) {
-  return {
-    name,
-    description,
-    inputSchema: { type: 'object', properties: { input: { type: 'string', description: inputDesc } }, required: ['input'] },
-  }
-}
-
 function tools() {
-  const agentTools = AGENTS.map((a) => toolDef(`agent_${a.slug.replace(/-/g, '_')}`, `${a.name}: ${a.tagline}`, a.inputLabel))
-  return [
-    ...agentTools,
-    toolDef('company_in_a_box', 'Assemble a tailored operating stack from a company profile.', 'Company profile + priorities'),
-    toolDef('instant_company', 'Spin up a starter kit (brand, formation, site, products, ops) from a business idea.', 'Your business idea'),
-    toolDef('fractional_scope', 'Scope a fractional-executive engagement from your situation.', 'Your situation'),
-  ]
-}
-
-function systemFor(name: string): string | null {
-  if (name === 'company_in_a_box') return CIB_SYSTEM_PROMPT
-  if (name === 'instant_company') return INSTANT_COMPANY_SYSTEM_PROMPT
-  if (name === 'fractional_scope') return SCOPER_SYSTEM_PROMPT
-  if (name.startsWith('agent_')) {
-    const slug = name.slice('agent_'.length).replace(/_/g, '-')
-    return getAgent(slug)?.systemPrompt ?? null
-  }
-  return null
+  return toolCatalog().map((t) => ({
+    name: t.name,
+    description: t.description,
+    inputSchema: {
+      type: 'object',
+      properties: { input: { type: 'string', description: t.inputLabel } },
+      required: ['input'],
+    },
+  }))
 }
 
 const rpc = (id: unknown, result: unknown) => ({ jsonrpc: '2.0', id: id ?? null, result })
@@ -69,7 +51,7 @@ export async function POST(req: Request) {
     if (!userId) return NextResponse.json(rpcErr(id, -32001, 'Unauthorized: provide a Bearer API key'), { status: 401 })
     const name = params?.name || ''
     const input = (params?.arguments?.input ?? '').toString().trim()
-    const system = systemFor(name)
+    const system = getToolSystem(name)
     if (!system) return NextResponse.json(rpcErr(id, -32602, 'Unknown tool'))
     if (!input) return NextResponse.json(rpcErr(id, -32602, 'Missing required argument: input'))
     if (await aiPausedForApp()) return NextResponse.json(rpcErr(id, -32000, 'AI is paused for this app'))
