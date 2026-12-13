@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read # pull @crimson-bench/core from GitHub Packages
+    env:
+      # @crimson-bench/core is an org-scoped GitHub Packages dependency. The automatic
+      # GITHUB_TOKEN cannot read another repo's org package (403 permission_denied:
+      # read_package), so CI reads a read:packages PAT from the CB_PACKAGES_TOKEN secret —
+      # the same token already configured on Vercel — and falls back to the automatic token
+      # so nothing else regresses. .npmrc consumes it as ${GITHUB_TOKEN} at install/build.
+      GITHUB_TOKEN: ${{ secrets.CB_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        # `npm install` (not `npm ci`): the vitest devDep was added without a local GitHub
+        # Packages token, so the lockfile isn't regenerated here. CI (which has the token)
+        # resolves cb-core + vitest and reconciles the lock. Owner can commit a synced
+        # lockfile later via a tokened `npm install`.
+        run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - name: Build
+        run: npm run build

@@ -30,6 +30,8 @@ export async function generateMetadata({
     title: `Fractional ${role.title} for ${industry.name} Companies | The Crimson Bench`,
     description: `Ivy League-educated fractional ${role.fullTitle} for ${industry.name} companies. Deployed within 48 hours. Flat-rate pricing. 14-day cancellation. The Crimson Bench — founded in NYC, est. 2002.`,
     alternates: { canonical: `/fractional/${role.key}/industries/${industry.slug}` },
+    // Templated role×industry doorway (§5 anti-thin): not indexed, but links are followed.
+    robots: { index: false, follow: true },
   }
 }
 

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/app'
 
 export const dynamic = 'force-static'
 
@@ -9,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: [],
     },
-    sitemap: 'https://www.crimsonbench.com/sitemap.xml',
-    host: 'https://www.crimsonbench.com',
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   }
 }

@@ -2,10 +2,8 @@
 
 import { useState } from 'react'
 
-// Defaults to the live Lovable endpoint; override with NEXT_PUBLIC_CONTACT_ENDPOINT if it moves.
-const ENDPOINT =
-  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ||
-  'https://crimson-bench-connect.lovable.app/api/public/contact'
+// First-party contact endpoint (/api/contact). Override with NEXT_PUBLIC_CONTACT_ENDPOINT.
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || '/api/contact'
 
 const inputCls =
   'w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-4 py-3 text-sm focus:outline-none focus:border-[#B01C24] transition-colors'

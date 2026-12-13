@@ -1,3 +1,5 @@
+import 'server-only'
+
 export interface BlogArticle {
   slug: string
   title: string

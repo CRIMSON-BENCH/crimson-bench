@@ -46,6 +46,9 @@ const FEATURED_PRODUCTS = PRODUCTS.filter(p =>
   ['executive-diagnostic', 'advisory-retainer', 'scale-up-fractional', 'growth-fractional', 'embedded-executive', 'crisis-intervention-retainer'].includes(p.id)
 )
 
+const HERO_VIDEO = process.env.NEXT_PUBLIC_HERO_VIDEO_URL || ''
+const HERO_POSTER = process.env.NEXT_PUBLIC_HERO_POSTER_URL || undefined
+
 export default function HomePage() {
   return (
     <>
@@ -69,6 +72,32 @@ export default function HomePage() {
             <a href="/services/executive-diagnostic" className="btn-outline py-4 px-8 text-center">
               Start with a $1,500 Diagnostic
             </a>
+          </div>
+
+          {/* Hero film slot — placeholder until the Social Engine delivers the brand film. */}
+          <div className="mt-14 max-w-4xl">
+            <div className="relative aspect-video overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900">
+              {HERO_VIDEO ? (
+                <video
+                  className="h-full w-full object-cover"
+                  src={HERO_VIDEO}
+                  poster={HERO_POSTER}
+                  controls
+                  preload="metadata"
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-900 to-[#4c0519]">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <p className="font-mono text-xs tracking-widest uppercase text-white/70">
+                    The Crimson Bench — 90-second brief
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>

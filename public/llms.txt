@@ -23,6 +23,17 @@
 [About](https://www.crimsonbench.com/about)
 [Contact / Deploy](https://www.crimsonbench.com/contact)
 
+## AI Products & Platform
+
+[Start a Company — Instant Company builder](https://www.crimsonbench.com/start-a-company)
+[AI Agent Store — operator agents](https://www.crimsonbench.com/agents)
+[Company-in-a-Box](https://www.crimsonbench.com/company-in-a-box)
+[Fractional Executives — Engagement Scoper](https://www.crimsonbench.com/fractional-exec)
+[Plans & Pricing](https://www.crimsonbench.com/plans)
+[Developers — REST API, MCP server & Claude plugin](https://www.crimsonbench.com/developers)
+[OpenAPI spec](https://www.crimsonbench.com/openapi.json)
+[MCP endpoint](https://www.crimsonbench.com/api/mcp)
+
 ## Executive Roles
 
 [Fractional CEO](https://www.crimsonbench.com/bench/ceo)

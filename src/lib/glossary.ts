@@ -1,3 +1,5 @@
+import 'server-only'
+
 export interface GlossaryTerm {
   term: string
   slug: string

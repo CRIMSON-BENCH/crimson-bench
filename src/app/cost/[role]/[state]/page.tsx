@@ -26,6 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
     title: `How Much Does a Fractional ${role.title} Cost in ${state.name}? | The Crimson Bench`,
     description: `2026 cost guide: fractional ${role.fullTitle} pricing in ${state.name}. Full-time vs. fractional comparison, engagement tier breakdown, and ROI analysis. The Crimson Bench — flat-rate, no markup.`,
     alternates: { canonical: `/cost/${role.key}/${state.slug}` },
+    // Templated role×state cost page (§5 anti-thin): figures are role-derived, not per-state,
+    // so these are near-duplicate across all 50 states. Not indexed; links are followed.
+    robots: { index: false, follow: true },
   }
 }
 

@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
     title: `Fractional ${role.title} in ${state.name} | The Crimson Bench`,
     description: `Ivy League-educated fractional ${role.fullTitle} deployed to companies in ${state.name} within 48 hours. 25,000+ credentialed executives. Flat-rate pricing. The Crimson Bench — founded in NYC, est. 2002.`,
     alternates: { canonical: `/fractional/${role.key}/${state.slug}` },
+    // Templated role×state doorway (§5 anti-thin): not indexed, but links are followed.
+    robots: { index: false, follow: true },
   }
 }
 

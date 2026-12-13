@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react'
 /**
  * Whether the current visitor has Toolkit Pro access.
  *
- * Lovable owns login + subscriptions. It signals Pro access to this static site
- * in either of two ways after a subscriber logs in:
+ * Clerk + Stripe own login + subscriptions. EntitlementSync mirrors Pro access to the
+ * client after sign-in, in either of two ways:
  *   - window.__CB_PRO__ = true         (set by the app shell / auth provider), or
  *   - localStorage 'cb_pro' = '1'      (set on login, cleared on logout)
  *

@@ -35,6 +35,8 @@ export async function generateMetadata({
     title: `Fractional ${role.title} in ${city.name}, ${state.abbr} | The Crimson Bench`,
     description: `Ivy League-educated fractional ${role.fullTitle} deployed to ${city.name}, ${state.name} companies within 48 hours. 25,000+ credentialed executives. Flat-rate pricing. The Crimson Bench — founded in NYC, est. 2002.`,
     alternates: { canonical: `/fractional/${role.key}/${state.slug}/${city.slug}` },
+    // Templated role×state×city doorway (§5 anti-thin): not indexed, but links are followed.
+    robots: { index: false, follow: true },
   }
 }
 

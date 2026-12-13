@@ -1,0 +1,11 @@
+{
+  "appId": "com.crimsonbench.app",
+  "appName": "The Crimson Bench",
+  "webDir": "public",
+  "server": {
+    "url": "https://www.crimsonbench.com",
+    "cleartext": false
+  },
+  "ios": { "contentInset": "always" },
+  "android": {}
+}

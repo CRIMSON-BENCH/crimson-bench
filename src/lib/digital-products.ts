@@ -2,6 +2,8 @@
 // The Crimson Bench instant-download store: 515 digital products.
 // Regenerate: node scripts/gen-digital-products.mjs
 
+import 'server-only'
+
 export interface DigitalProduct {
   id: string
   num: number
