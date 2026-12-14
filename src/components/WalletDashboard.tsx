@@ -67,7 +67,7 @@ export default function WalletDashboard() {
   const peak = Math.max(1, ...days.map((d) => d.tokens))
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10" data-commerce>
       {/* Balance */}
       <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6">
         <p className="font-mono text-xs tracking-widest uppercase text-[#B01C24] mb-2">Your shared wallet</p>

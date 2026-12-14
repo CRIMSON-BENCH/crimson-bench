@@ -18,7 +18,7 @@ export default function PlansClient() {
   const [billing, setBilling] = useState<'monthly' | 'annual'>('monthly')
 
   return (
-    <div>
+    <div data-commerce>
       <div className="flex items-center justify-center gap-3 mb-10">
         <button
           onClick={() => setBilling('monthly')}

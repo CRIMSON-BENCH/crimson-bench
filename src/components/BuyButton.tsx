@@ -31,6 +31,7 @@ export default function BuyButton({
   return (
     <button
       type="button"
+      data-commerce
       onClick={() => startCheckout(type, { itemId, name, amount, items, plan, bundleId, consent: true })}
       className={className}
     >
