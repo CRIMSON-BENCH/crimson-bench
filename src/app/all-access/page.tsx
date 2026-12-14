@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Breadcrumb from '@/components/Breadcrumb'
 import CTABlock from '@/components/CTABlock'
 import BuyButton from '@/components/BuyButton'
+import MobileTokenStoreCb from '@/components/MobileTokenStoreCb'
 import { allAccessTiers, tokenLabel } from '@/lib/suite'
 import { tierYearlyCents } from '@/lib/catalog'
 
@@ -33,6 +34,10 @@ export default function AllAccessPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 py-16">
+        {/* Capacitor iOS: real in-app subscription purchases (StoreKit 2 → shared wallet).
+            Renders only inside the iOS shell; web + Android render null and use the Stripe
+            tier cards below, so they stay unchanged. Outside the data-commerce gate. */}
+        <MobileTokenStoreCb show="subs" className="mb-10" />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {tiers.map(({ tier, apps, monthlyTokens, savingsPct, buySeparatelyUsd, powerTier }) => {
             const yearly = tierYearlyCents(tier)

@@ -27,14 +27,17 @@ export function isAndroidApp(ua: string | null | undefined): boolean {
   return typeof ua === 'string' && ua.includes(ANDROID_APP_UA)
 }
 
-/** Dedicated storefront / pricing pages hidden in the iOS companion build (redirected to /companion). */
+// Dedicated storefront pages with NO per-app IAP equivalent — the iOS companion build still
+// redirects these to /companion. The IAP-bearing pages (/all-access, /wallet, /plans) are
+// intentionally NOT listed: they render on iOS so the StoreKit 2 buy UI (MobileTokenStore,
+// mounted OUTSIDE the data-commerce gate) can show, while the Stripe controls stay hidden via
+// `.ios-companion [data-commerce]` and /api/stripe/checkout still 403s on the iOS UA.
+// (/pricing is real-world consulting; /bundles + /stacks are cross-app Stripe bundles that have
+// no single-app IAP product id.)
 export const COMMERCE_PAGE_PREFIXES = [
-  '/all-access', // all-access membership
-  '/wallet', // token wallet storefront + buys
-  '/plans', // plans & pricing table
-  '/pricing', // pricing
-  '/bundles', // curated cross-app bundles
-  '/stacks', // cross-app stacks (bundled subscriptions)
+  '/pricing', // flat-rate consulting services pricing (real-world services)
+  '/bundles', // curated cross-app bundles (Stripe only)
+  '/stacks', // cross-app stacks / bundled subscriptions (Stripe only)
 ] as const
 
 /** Purchase API routes that must hard-403 under the iOS companion UA. The single checkout
