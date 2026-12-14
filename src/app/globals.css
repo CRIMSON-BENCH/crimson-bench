@@ -37,3 +37,82 @@
     @apply text-xs text-slate-400 dark:text-slate-600 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-6 mt-6;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Free-companion gate (Apple App Store Guideline 3.1.1)
+   On the iOS WebView UA, <html> gets .ios-companion (pre-paint, see layout.tsx).
+   Every commerce surface is hidden; a web-only notice is shown. Android + web keep commerce.
+   (The route gate in middleware.ts redirects the dedicated storefront pages; these rules hide
+    commerce controls — the shared BuyButton, plans table, wallet UI — that appear on OTHER pages,
+    plus any links to the gated pages, e.g. in the footer.)
+   ──────────────────────────────────────────────────────────────────────── */
+.ios-companion [data-commerce] {
+  display: none !important;
+}
+/* Links to the gated storefront/pricing pages, wherever they appear (footer columns, teasers). */
+.ios-companion a[href^="/all-access"],
+.ios-companion a[href^="/wallet"],
+.ios-companion a[href^="/plans"],
+.ios-companion a[href^="/pricing"],
+.ios-companion a[href^="/bundles"],
+.ios-companion a[href^="/stacks"] {
+  display: none !important;
+}
+/* "Manage on the web" notice: hidden everywhere except the iOS companion build. */
+[data-companion-only] {
+  display: none;
+}
+.ios-companion [data-companion-only] {
+  display: block;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Mobile safe-area (universal standard) — overlay WebView model.
+   capacitor.config.json sets ios.contentInset:"never" + StatusBar overlaysWebView:true, so the
+   web owns the insets. viewport-fit=cover (layout.tsx) makes env(safe-area-inset-*) resolve to
+   real values inside the WebView; on normal browsers they resolve to 0 (no visual change).
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+}
+/* Top chrome clears the status bar / Dynamic Island at rest (the non-sticky ecosystem bar sits
+   at the very top), and the sticky nav (cb-core CbNav: <header class="sticky top-0 …">) pins
+   BELOW the island when scrolled. */
+body[data-app-shell] {
+  padding-top: var(--sat);
+}
+header.sticky {
+  top: var(--sat);
+}
+/* App-shell body respects the notch left/right in landscape. */
+main[data-app-shell] {
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+/* Anything pinned to the bottom (toolbars, a copilot FAB) clears the home indicator. */
+[data-floating-bottom] {
+  bottom: calc(var(--fb-base, 1rem) + var(--sab));
+}
+/* Dynamic viewport height so the URL-less WebView never clips the last row. */
+html,
+body {
+  min-height: 100dvh;
+}
+
+/* Dense-screen safety pass (≤430px) — the busiest screens (AI agent store, wallet storefront)
+   are card/grid layouts that already reflow; these guards prevent horizontal overflow and keep
+   form controls inside their row at phone width. */
+@media (max-width: 430px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+}

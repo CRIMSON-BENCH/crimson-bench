@@ -6,6 +6,20 @@
     "url": "https://www.crimsonbench.com",
     "cleartext": false
   },
-  "ios": { "contentInset": "always" },
-  "android": {}
+  "ios": {
+    "contentInset": "never",
+    "appendUserAgent": "CrimsonBenchiOS",
+    "backgroundColor": "#020617"
+  },
+  "android": {
+    "appendUserAgent": "CrimsonBenchAndroid",
+    "backgroundColor": "#020617"
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK",
+      "backgroundColor": "#00000000"
+    }
+  }
 }
