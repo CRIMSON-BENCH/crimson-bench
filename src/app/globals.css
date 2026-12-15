@@ -49,10 +49,9 @@
 .ios-companion [data-commerce] {
   display: none !important;
 }
-/* Links to the gated storefront/pricing pages, wherever they appear (footer columns, teasers). */
-.ios-companion a[href^="/all-access"],
-.ios-companion a[href^="/wallet"],
-.ios-companion a[href^="/plans"],
+/* Links to the still-gated pages (no per-app IAP), wherever they appear (footer columns, teasers).
+   The IAP pages (/all-access, /wallet, /plans) are intentionally NOT hidden — iOS users navigate
+   there to buy via StoreKit (see src/lib/companion.ts COMMERCE_PAGE_PREFIXES). */
 .ios-companion a[href^="/pricing"],
 .ios-companion a[href^="/bundles"],
 .ios-companion a[href^="/stacks"] {
