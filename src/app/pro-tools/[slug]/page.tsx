@@ -49,7 +49,7 @@ export default async function ProToolPage({ params }: { params: Promise<{ slug: 
   const faqs = [
     { q: `What does the ${tool.name} calculate?`, a: `${tool.description} It takes ${tool.inputs.length} assumptions — ${inputNames.join(', ')} — and returns ${metricNames.join(', ')}, along with a full projection table you can export.` },
     { q: `How do I use the ${tool.name}?`, a: `Enter your own figures in the input fields above — ${inputNames.slice(0, 3).join(', ')}, and the rest. The model recalculates instantly and shows the resulting ${metricNames[0] ?? 'projection'} and full breakdown. No sign-up needed to run it.` },
-    { q: `Is the ${tool.name} free?`, a: `Yes — you can run the simulator and see the headline results for free. Toolkit Pro unlocks the full projection table, Excel/PDF export, saved scenarios, and AI analysis: $180/mo, $1,728/yr, or unlock any 3 simulators for $20.` },
+    { q: `Is the ${tool.name} free?`, a: `Yes — you can run the simulator and see the headline results for free. Toolkit Pro unlocks the full projection table, Excel/PDF export, saved scenarios, and AI analysis.` },
     { q: `What's the difference between this and a free calculator?`, a: `A calculator answers one question. This simulator models the full picture — multiple linked assumptions, a projection table, and scenario comparison — the way an operator would build it in a spreadsheet, but instantly.` },
     { q: `Who built the ${tool.name}?`, a: `The Crimson Bench's Ivy League-educated operators — the same people we deploy into C-suites. This is the self-serve version of a model they'd build inside a live engagement.` },
     { q: `Is this financial advice?`, a: `No. The ${tool.name} is an educational modeling tool for directional planning — not financial, investment, tax, or legal advice. Validate any real decision with a qualified professional.` },
@@ -101,7 +101,7 @@ export default async function ProToolPage({ params }: { params: Promise<{ slug: 
           <div className="mt-6 border border-[#F0B34A]/40 bg-[#F0B34A]/5 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] tracking-widest uppercase text-[#B0801A] dark:text-[#F0B34A] mb-1">Toolkit Pro</p>
-              <p className="text-sm text-slate-700 dark:text-slate-300">Save your scenarios, export to Excel &amp; PDF, run AI analysis, and unlock every simulator — $180/mo, $1,728/yr, or any 3 for $20.</p>
+              <p className="text-sm text-slate-700 dark:text-slate-300">Save your scenarios, export to Excel &amp; PDF, run AI analysis, and unlock every simulator.<span data-commerce> $180/mo, $1,728/yr, or any 3 for $20.</span></p>
             </div>
             <a href="/digital-products/the-crimson-bench-vault" className="btn-crimson py-2.5 px-5 whitespace-nowrap">Unlock Toolkit Pro →</a>
           </div>
@@ -238,8 +238,8 @@ export default async function ProToolPage({ params }: { params: Promise<{ slug: 
           <aside className="space-y-6">
             <div className="border border-[#F0B34A]/40 bg-[#F0B34A]/5 p-6 sticky top-6">
               <p className="font-mono text-xs tracking-widest uppercase text-[#B0801A] dark:text-[#F0B34A] mb-2">Toolkit Pro</p>
-              <p className="font-mono text-2xl font-bold text-slate-900 dark:text-white mb-1 tabular-nums">$180<span className="text-sm font-normal text-slate-500">/mo</span></p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">or $1,728/yr (save 20%) · any 3 simulators for $20</p>
+              <p data-commerce className="font-mono text-2xl font-bold text-slate-900 dark:text-white mb-1 tabular-nums">$180<span className="text-sm font-normal text-slate-500">/mo</span></p>
+              <p data-commerce className="text-xs text-slate-500 dark:text-slate-400 mb-4">or $1,728/yr (save 20%) · any 3 simulators for $20</p>
               <ul className="space-y-2 mb-5 text-xs text-slate-600 dark:text-slate-400">
                 <li className="flex gap-2"><span className="text-[#B01C24]">✓</span><span>Full projection tables, unblurred</span></li>
                 <li className="flex gap-2"><span className="text-[#B01C24]">✓</span><span>Export to Excel &amp; PDF</span></li>

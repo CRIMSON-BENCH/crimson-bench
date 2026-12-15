@@ -58,7 +58,7 @@ export default function DigitalProductsPage() {
       {/* Hero */}
       <section className="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-16 px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="section-eyebrow mb-4">{DIGITAL_PRODUCTS.length}+ Products · Instant Download · From $39</p>
+          <p className="section-eyebrow mb-4">{DIGITAL_PRODUCTS.length}+ Products · Instant Download<span data-commerce> · From $39</span></p>
           <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-tight text-slate-900 dark:text-white max-w-3xl mb-6">
             Digital Products
           </h1>
@@ -137,7 +137,7 @@ export default function DigitalProductsPage() {
                   <h3 className="font-serif text-lg font-normal text-slate-900 dark:text-white mb-1 group-hover:text-[#B01C24] transition-colors">
                     {product.name}
                   </h3>
-                  <p className="font-mono text-xl text-[#B01C24] font-bold mb-3 tabular-nums">
+                  <p data-commerce className="font-mono text-xl text-[#B01C24] font-bold mb-3 tabular-nums">
                     {formatDigitalPrice(product)}
                   </p>
                   <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">

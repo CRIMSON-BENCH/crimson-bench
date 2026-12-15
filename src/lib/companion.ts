@@ -27,17 +27,25 @@ export function isAndroidApp(ua: string | null | undefined): boolean {
   return typeof ua === 'string' && ua.includes(ANDROID_APP_UA)
 }
 
-// Dedicated storefront pages with NO per-app IAP equivalent — the iOS companion build still
-// redirects these to /companion. The IAP-bearing pages (/all-access, /wallet, /plans) are
-// intentionally NOT listed: they render on iOS so the StoreKit 2 buy UI (MobileTokenStore,
-// mounted OUTSIDE the data-commerce gate) can show, while the Stripe controls stay hidden via
-// `.ios-companion [data-commerce]` and /api/stripe/checkout still 403s on the iOS UA.
-// (/pricing is real-world consulting; /bundles + /stacks are cross-app Stripe bundles that have
-// no single-app IAP product id.)
+// Free-companion v1 (Apple Guideline 3.1.1): on the iOS WebView UA, redirect EVERY dedicated
+// commerce / pricing / storefront page to /companion so no digital pricing or checkout shows — the
+// safest submission posture (matches PolySim/Syllio). This supersedes, for v1, the IAP
+// reconciliation that let /all-access, /wallet and /plans render on iOS: the Apple IAP store
+// (MobileTokenStore) stays in the codebase but is gated off iOS until the App Store Connect IAP
+// products exist and the owner re-enables it.
+// NOTE: this hides the dedicated purchase/pricing PAGES. Digital price *mentions* baked into
+// marketing copy / FAQs / metadata on content pages (e.g. "Toolkit Pro $180/mo" on /pro-tools,
+// /start; toolkit prices on /digital-products) are NOT covered by this gate — scrubbing those is a
+// separate content pass. (/pricing is flat-rate CONSULTING = a real-world service allowed to be
+// priced externally, but the page also references the digital tiers, so it redirects on iOS too.)
 export const COMMERCE_PAGE_PREFIXES = [
-  '/pricing', // flat-rate consulting services pricing (real-world services)
-  '/bundles', // curated cross-app bundles (Stripe only)
-  '/stacks', // cross-app stacks / bundled subscriptions (Stripe only)
+  '/all-access', // all-access membership (digital subscription)
+  '/plans', // plans & pricing tiers (digital subscription)
+  '/wallet', // token wallet storefront + buys (digital consumable)
+  '/suite', // suite overview — renders cross-app stack pricing
+  '/pricing', // consulting pricing page (also references the digital tiers)
+  '/bundles', // curated cross-app bundles
+  '/stacks', // cross-app stacks / bundled subscriptions
 ] as const
 
 /** Purchase API routes that must hard-403 under the iOS companion UA. The single checkout
