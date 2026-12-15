@@ -46,6 +46,7 @@ export const COMMERCE_PAGE_PREFIXES = [
   '/pricing', // consulting pricing page (also references the digital tiers)
   '/bundles', // curated cross-app bundles
   '/stacks', // cross-app stacks / bundled subscriptions
+  '/digital-products', // digital toolkit store (index + [slug] + category) — free-companion v1: buy on web
 ] as const
 
 /** Purchase API routes that must hard-403 under the iOS companion UA. The single checkout

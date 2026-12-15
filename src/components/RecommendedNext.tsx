@@ -73,7 +73,7 @@ export default function RecommendedNext({
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">{stack.name}</p>
-                    <span className="text-sm text-[#B01C24] whitespace-nowrap">${bundleMonthlyUsd(stack)}/mo</span>
+                    <span data-commerce className="text-sm text-[#B01C24] whitespace-nowrap">${bundleMonthlyUsd(stack)}/mo</span>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{reason}</p>
                 </Link>

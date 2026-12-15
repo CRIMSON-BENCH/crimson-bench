@@ -74,7 +74,7 @@ curl -X POST https://www.crimsonbench.com/api/v1/tools/run \\
 
         <section>
           <h2 className="section-heading mb-3">Plans</h2>
-          <p className="text-slate-600 dark:text-slate-400">API + MCP access is included from <strong>Scale</strong>; higher-volume and enterprise tiers run $199–$999/mo plus usage. See <a href="/plans" className="text-brand-600 hover:underline">plans &amp; pricing</a>.</p>
+          <p className="text-slate-600 dark:text-slate-400">API + MCP access is included from <strong>Scale</strong>; higher-volume and enterprise tiers<span data-commerce> run $199–$999/mo plus usage</span>. See <a href="/plans" className="text-brand-600 hover:underline">plans &amp; pricing</a>.</p>
         </section>
       </div>
     </>
