@@ -92,8 +92,9 @@ export default function StartPage() {
       <section className="max-w-4xl mx-auto px-6 py-16 text-center">
         <h2 className="font-serif text-2xl text-slate-900 dark:text-white mb-2">Want all of it?</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 max-w-xl mx-auto">
-          Toolkit Pro unlocks all 515 toolkits and all 500 simulators — {money(TOOLKIT_PRO.monthly)}/mo or{' '}
-          {money(TOOLKIT_PRO.annual)}/yr. Use code <span className="font-mono text-[#B01C24]">{PROMO}</span> for 15% off.
+          Toolkit Pro unlocks all 515 toolkits and all 500 simulators.<span data-commerce>{' '}
+          {money(TOOLKIT_PRO.monthly)}/mo or {money(TOOLKIT_PRO.annual)}/yr — use code{' '}
+          <span className="font-mono text-[#B01C24]">{PROMO}</span> for 15% off.</span>
         </p>
         <a href="/digital-products/the-crimson-bench-vault" className="btn-crimson py-2.5 px-6 text-sm">
           Explore Toolkit Pro →

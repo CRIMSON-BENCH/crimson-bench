@@ -96,7 +96,7 @@ export default async function DigitalProductPage({ params }: { params: Promise<{
           <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-tight text-slate-900 dark:text-white max-w-3xl mb-4">
             {product.name}
           </h1>
-          <p className="font-mono text-3xl font-bold text-[#B01C24] mb-6 tabular-nums">{formatDigitalPrice(product)}</p>
+          <p data-commerce className="font-mono text-3xl font-bold text-[#B01C24] mb-6 tabular-nums">{formatDigitalPrice(product)}</p>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mb-8 leading-relaxed">
             {product.tagline}
           </p>
@@ -238,7 +238,7 @@ export default async function DigitalProductPage({ params }: { params: Promise<{
                   </li>
                 ))}
               </ul>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p data-commerce className="text-xs text-slate-500 dark:text-slate-400">
                 Unlock any 3 simulators for <span className="font-semibold text-[#B01C24]">${TOOLKIT_PRO.tripack}</span>, or go unlimited with Toolkit Pro (${TOOLKIT_PRO.monthly}/mo · ${TOOLKIT_PRO.annual.toLocaleString()}/yr).
               </p>
             </div>
@@ -249,7 +249,7 @@ export default async function DigitalProductPage({ params }: { params: Promise<{
             <div className="border border-[#B01C24]/30 bg-[#B01C24]/5 dark:bg-[#B01C24]/10 p-6">
               <p className="font-mono text-xs tracking-widest uppercase text-[#B01C24] mb-2">Best Value · All-Access</p>
               <h3 className="font-serif text-xl font-normal text-slate-900 dark:text-white mb-1">Toolkit Pro</h3>
-              <p className="font-mono text-lg text-[#B01C24] font-bold mb-3">${TOOLKIT_PRO.monthly}/mo <span className="text-sm font-normal text-slate-500">· or ${TOOLKIT_PRO.annual.toLocaleString()}/yr (save 20%)</span></p>
+              <p data-commerce className="font-mono text-lg text-[#B01C24] font-bold mb-3">${TOOLKIT_PRO.monthly}/mo <span className="text-sm font-normal text-slate-500">· or ${TOOLKIT_PRO.annual.toLocaleString()}/yr (save 20%)</span></p>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">Skip buying one at a time. Get all 515 Excel toolkits (2,500+ models) <em>and</em> all 500 premium simulators — with exports and AI analysis — for one membership.</p>
               <a href={`/digital-products/${vault.id}`} className="btn-crimson py-2 px-4 text-sm">Get Toolkit Pro →</a>
             </div>
