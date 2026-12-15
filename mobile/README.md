@@ -74,3 +74,57 @@ horizontal overflow on the busiest screens (AI agent store / storefront).
 
 `appId` is `com.crimsonbench.app` (a **new** App Store record). Store assets: see
 `../store-assets/README.md`. Do not submit to the App Store / Play without owner sign-off.
+
+## Native polish + push / deep links (columns 2–3)
+
+Wired via `@crimson-bench/core` `^0.6.0` (`/mobile-ui` polish + `/mobile-push`). All of it is a
+no-op on web; on the Capacitor shell it adds offline/splash/error/haptics + push + universal links.
+
+### Capacitor plugins (declared in package.json; `npm i` + `npx cap sync` on the build machine)
+`@capacitor/push-notifications`, `@capacitor/app`, `@capacitor/network`, `@capacitor/splash-screen`,
+`@capacitor/haptics`, `@capacitor/status-bar` — all optional peers the kit resolves lazily at
+runtime (web/Android bundles stay clean; a missing plugin is a graceful no-op).
+
+### capacitor.config.json (set in this PR)
+- `plugins.SplashScreen.launchAutoHide = false` — `<MobileSplashGate>` controls the hand-off
+  (removes the white launch flash); `backgroundColor #020617`.
+- `plugins.PushNotifications.presentationOptions = ["badge","sound","alert"]` — foreground banner.
+
+### App-shell wiring (web layer, in this PR)
+- `src/components/MobileShell.tsx` wraps the shell in `<MobileErrorBoundary>` → `<OfflineGuard>` →
+  `<MobileSplashGate splash={<CbSplash/>}>` and calls `setupMobileChrome({ style: 'dark' })` on
+  mount (reuses the suite `--sat/--sab/--sal/--sar` vars; passes no `overlay`, so the existing
+  StatusBar config is untouched).
+- `src/components/PushBootstrap.tsx` mounts headless `<PushRegistrar appId="cb" getToken router
+  deepLinks/>` (only when Clerk is configured).
+- Haptic on the primary purchase tap in `src/lib/checkout.ts` (`cbHaptic('light')`).
+
+### iOS capabilities (Xcode → Signing & Capabilities, on the build machine)
+| Capability | Why |
+|---|---|
+| **Push Notifications** | APNs device token + remote push (`aps-environment`) |
+| **Background Modes → Remote notifications** | background / content-available delivery |
+| **Associated Domains** | Universal Links — add `applinks:www.crimsonbench.com` **and** `applinks:crimsonbench.com` |
+| **In-App Purchase** | (from the IAP lane — `CbStoreKit`) |
+
+### Universal Links — AASA
+`public/.well-known/apple-app-site-association` (static JSON, `appID JU96628V6R.com.crimsonbench.app`,
+`paths: ["*"]`) serves at `/.well-known/apple-app-site-association`; `next.config.ts` sets its
+`Content-Type: application/json`.
+> ⚠️ **Apex-redirect gotcha:** Apple fetches the AASA **without following redirects**. `www` serves
+> it directly (OK). For `applinks:crimsonbench.com` (apex) to also verify, the apex→www 308 redirect
+> must **exclude** `/.well-known/apple-app-site-association` — otherwise drop the apex from the
+> entitlement and use `applinks:www.crimsonbench.com` only. Confirm which host actually serves.
+
+### Push server endpoint (mother-owned)
+The client POSTs the device token to `POST {wallet}/api/push/register` (Clerk JWT auth, idempotent
+upsert; same service as `/api/iap/apple/credit`). The APNs `.p8` / FCM credentials live server-side
+only — never in the app binary.
+
+### App icon + splash — ⚠️ placeholder, real brand assets needed
+There are **no brand icon/splash image assets** in the repo (`store-assets/` holds only a README).
+`<MobileSplashGate>` currently uses a text-only `CbSplash`. Before the store build, add real
+`resources/icon.png` (1024×1024) + `resources/splash.png` (2732×2732) and generate with
+`npx @capacitor/assets generate`.
+
+See `android/README.md` for the Android push + deep-link steps.

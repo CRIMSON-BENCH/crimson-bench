@@ -1,4 +1,5 @@
 import { track } from '@vercel/analytics'
+import { cbHaptic } from '@crimson-bench/core'
 
 // Checkout seam → the app's own Stripe route (/api/stripe/checkout), which uses
 // @crimson-bench/core/stripe. When Stripe isn't configured the route returns { url: null }
@@ -39,6 +40,8 @@ export async function startCheckout(
     consent?: boolean
   } = {}
 ): Promise<void> {
+  // Haptic on the primary purchase tap — native only (@cb/core/mobile-ui), a no-op on web.
+  cbHaptic('light')
   try {
     const res = await fetch('/api/stripe/checkout', {
       method: 'POST',

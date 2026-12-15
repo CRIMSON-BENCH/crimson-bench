@@ -11,6 +11,17 @@ const nextConfig: NextConfig = {
   // lint gate: `next build` lints and fails on errors. The codebase is clean (187 files, 0
   // problems); the multi-MB generated data modules are ignored in the ESLint config.
   eslint: { ignoreDuringBuilds: false },
+  // Serve the Apple App Site Association (Universal Links) as JSON. The file lives at
+  // public/.well-known/apple-app-site-association (no extension, served directly — static public
+  // assets bypass trailingSlash, which Apple requires: no redirect on this path).
+  async headers() {
+    return [
+      {
+        source: '/.well-known/apple-app-site-association',
+        headers: [{ key: 'Content-Type', value: 'application/json' }],
+      },
+    ]
+  },
 }
 
 export default nextConfig
