@@ -63,7 +63,7 @@ export default function CompareToolsPage() {
             </thead>
             <tbody>
               {ROWS.map(r => (
-                <tr key={r.feature} className="border-t border-slate-200 dark:border-slate-800 align-top">
+                <tr key={r.feature} data-commerce={r.feature === 'Price' ? true : undefined} className="border-t border-slate-200 dark:border-slate-800 align-top">
                   <td className="p-4 font-semibold text-slate-900 dark:text-white">{r.feature}</td>
                   <td className="p-4 text-slate-800 dark:text-slate-200 bg-[#B01C24]/5 dark:bg-[#B01C24]/10">{r.cb}</td>
                   <td className="p-4 text-slate-600 dark:text-slate-400">{r.platform}</td>

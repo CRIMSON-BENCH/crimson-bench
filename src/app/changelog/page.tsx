@@ -67,7 +67,7 @@ export default function ChangelogPage() {
               </div>
               <ul className="md:col-span-3 space-y-3">
                 {r.items.map(item => (
-                  <li key={item} className="flex gap-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <li key={item} data-commerce={item.includes('$') ? true : undefined} className="flex gap-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     <span className="text-[#B01C24] flex-shrink-0">+</span><span>{item}</span>
                   </li>
                 ))}

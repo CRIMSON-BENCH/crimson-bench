@@ -218,7 +218,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </div>
 
             {product && (
-              <div className="border border-slate-200 dark:border-slate-800 p-6">
+              <div data-commerce className="border border-slate-200 dark:border-slate-800 p-6">
                 <p className="font-mono text-xs tracking-widest uppercase text-[#B01C24] mb-2">Prefer the spreadsheet?</p>
                 <h3 className="font-serif text-lg font-normal text-slate-900 dark:text-white mb-1">{product.name}</h3>
                 <p className="font-mono text-lg text-[#B01C24] font-bold mb-3">{formatDigitalPrice(product)}</p>

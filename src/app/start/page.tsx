@@ -63,8 +63,8 @@ export default function StartPage() {
           <a href="/pro-tools" className="btn-outline py-2.5 px-4 text-sm text-center">Explore simulators →</a>
         </div>
 
-        {/* 3 — Save with a bundle */}
-        <div className="border border-[#B01C24]/40 bg-[#B01C24]/5 dark:bg-[#B01C24]/10 p-6 flex flex-col">
+        {/* 3 — Save with a bundle (digital toolkit bundle — hidden on iOS free-companion) */}
+        <div data-commerce className="border border-[#B01C24]/40 bg-[#B01C24]/5 dark:bg-[#B01C24]/10 p-6 flex flex-col">
           <p className="font-mono text-[10px] tracking-widest uppercase text-[#B01C24] mb-2">Best value</p>
           <h2 className="font-serif text-xl text-slate-900 dark:text-white mb-2">System Bundles</h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">

@@ -57,7 +57,8 @@
 .ios-companion a[href^="/suite"],
 .ios-companion a[href^="/pricing"],
 .ios-companion a[href^="/bundles"],
-.ios-companion a[href^="/stacks"] {
+.ios-companion a[href^="/stacks"],
+.ios-companion a[href^="/digital-products"] {
   display: none !important;
 }
 /* "Manage on the web" notice: hidden everywhere except the iOS companion build. */
