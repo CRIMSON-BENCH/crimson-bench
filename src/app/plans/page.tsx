@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PlansClient from '@/components/PlansClient'
+import MobileTokenStoreCb from '@/components/MobileTokenStoreCb'
 import { TIERS } from '@/lib/catalog'
 import { webApplicationLd, faqLd, jsonLdString } from '@crimson-bench/core/seo'
 
@@ -31,6 +32,9 @@ export default function PlansPage() {
             Start free. Upgrade when the tools pay for themselves. Your plan works across every app in the ecosystem.
           </p>
         </div>
+        {/* Capacitor iOS: real in-app subscription purchases (StoreKit 2 → shared wallet).
+            iOS only; web + Android render null and use the <PlansClient /> Stripe flow below. */}
+        <MobileTokenStoreCb show="subs" className="mb-10" />
         <PlansClient />
       </section>
 

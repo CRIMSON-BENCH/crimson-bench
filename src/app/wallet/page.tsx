@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Breadcrumb from '@/components/Breadcrumb'
 import WalletDashboard from '@/components/WalletDashboard'
+import MobileTokenStoreCb from '@/components/MobileTokenStoreCb'
 
 export const metadata: Metadata = {
   title: 'Token Wallet — One Balance, Every App',
@@ -26,6 +27,9 @@ export default function WalletPage() {
         </div>
       </section>
       <section className="max-w-5xl mx-auto px-6 py-14">
+        {/* Capacitor iOS: real in-app token purchases (StoreKit 2 → shared wallet) + live
+            balance. iOS only; web + Android render null and use the <WalletDashboard /> below. */}
+        <MobileTokenStoreCb show="tokens" className="mb-10" />
         <WalletDashboard />
       </section>
     </>
