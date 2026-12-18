@@ -1,5 +1,7 @@
 // Canonical app identity + cross-app funnel helpers (BUILD-SPEC §1, §3.4, §3.10).
 
+import { SUITE_APPS } from '@/lib/suite-apps'
+
 /** This app's id — stamps Stripe ids ({appId}_{family}_{slug}), UTM, and wallet metering. */
 export const APP_ID = process.env.NEXT_PUBLIC_APP_ID || 'cb'
 
@@ -23,22 +25,20 @@ export const OWNER_USER_IDS = (process.env.CB_OWNER_USER_IDS || '')
   .map((s) => s.trim())
   .filter(Boolean)
 
-/** The 7-app portfolio for the cross-app hub strip (§3.10). This app leads. */
+/** The portfolio for the cross-app hub strip (§3.10). This app leads. Derived from the
+ *  canonical suite registry (src/lib/suite-apps.ts) so the eight apps are defined once. */
 export interface PortfolioApp {
   id: string
   name: string
   url: string
   blurb: string
 }
-export const PORTFOLIO_APPS: PortfolioApp[] = [
-  { id: 'cb', name: 'The Crimson Bench', url: 'https://www.crimsonbench.com', blurb: 'Business-building platform' },
-  { id: '3db', name: '3DBuildBot', url: 'https://3dbuildbot.com', blurb: 'Parametric 3D + print' },
-  { id: 'poly', name: 'PolySim OS', url: 'https://polysimos.com', blurb: 'The browser MATLAB' },
-  { id: 'rfp', name: 'RFPScribe', url: 'https://rfpscribe.com', blurb: 'Grants & RFP drafting' },
-  { id: 'syl', name: 'SyllioAI', url: 'https://syllioai.com', blurb: 'Student & teacher OS' },
-  { id: 'pit', name: 'PitchReadyAI', url: 'https://pitchreadyai.com', blurb: 'Creator pitch decks' },
-  { id: 'dis', name: 'AI Dispute Engine', url: 'https://aidisputeengine.com', blurb: 'Legal self-help' },
-]
+export const PORTFOLIO_APPS: PortfolioApp[] = SUITE_APPS.map((a) => ({
+  id: a.id,
+  name: a.name,
+  url: a.url,
+  blurb: a.blurb,
+}))
 
 /** Append the portfolio's standard UTM funnel params to a cross-app link (§3.10). */
 export function crossAppUrl(

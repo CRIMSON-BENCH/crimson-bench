@@ -9,7 +9,7 @@ import { tierYearlyCents } from '@/lib/catalog'
 export const metadata: Metadata = {
   title: 'All-Access — One Membership, the Whole Bench',
   description:
-    'One Crimson Bench membership unlocks more of the seven-app portfolio at every tier, plus a monthly shared-token grant that spends across all of them. Priced well under buying the tools separately.',
+    'One Crimson Bench membership unlocks more of the eight-app portfolio at every tier, plus a monthly shared-token grant that spends across all of them. Priced well under buying the tools separately.',
   alternates: { canonical: '/all-access' },
 }
 
@@ -21,7 +21,7 @@ export default function AllAccessPage() {
 
       <section className="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <p className="section-eyebrow mb-4">One Membership · Seven Apps</p>
+          <p className="section-eyebrow mb-4">One Membership · Eight Apps</p>
           <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-tight text-slate-900 dark:text-white max-w-3xl mb-6">
             The whole bench, one subscription.
           </h1>

@@ -16,7 +16,7 @@ const PRIMITIVES = [
   { t: 'Billing on our rail', d: 'Stripe catalog, checkout, and Connect via @cb/core. Transact through Crimson Bench and get one dashboard, one bill, and a place in All-Access.' },
   { t: '@cb/core', d: 'The design system, auth wrappers, wallet client, Stripe helpers, and legal clickwrap — consumed as a package instead of rebuilt.' },
   { t: 'Distribution', d: 'Thousands of indexed pages, cross-app funnels, and a live portfolio-wide referral system move warm traffic to the apps that fit.' },
-  { t: 'The hard cost centers, rented', d: 'A metered-Claude budget with a spend kill-switch and signed-URL IP protection — both already run in production for seven apps.' },
+  { t: 'The hard cost centers, rented', d: 'A metered-Claude budget with a spend kill-switch and signed-URL IP protection — both already run in production for eight apps.' },
 ]
 
 const DEPTHS = [
@@ -42,7 +42,7 @@ export default function NetworkPage() {
             The business-OS rail for AI SaaS builders.
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-            Crimson Bench didn&rsquo;t theorize this platform — it shipped it. Seven live apps run one stack: shared login, a
+            Crimson Bench didn&rsquo;t theorize this platform — it shipped it. Eight live apps run one stack: shared login, a
             universal token wallet, billing, a design system, and legal clickwrap. CB Network rents that rail to the builders
             who&rsquo;d otherwise rebuild all of it — with distribution into the portfolio as the hook.
           </p>
@@ -88,11 +88,11 @@ export default function NetworkPage() {
         </div>
       </section>
 
-      {/* Waitlist (stub — the marketplace opens after the seven apps) */}
+      {/* Waitlist (stub — the marketplace opens after the eight apps) */}
       <section id="waitlist" className="max-w-3xl mx-auto px-6 py-16">
         <EmailCapture
           heading="Join the CB Network partner waitlist."
-          sub="CB Network opens to outside builders after the seven apps are live. Leave your email and we'll reach out when partner applications open — you'll be first in line."
+          sub="CB Network opens to outside builders after the eight apps are live. Leave your email and we'll reach out when partner applications open — you'll be first in line."
           source="cb-network-waitlist"
           cta="Join the waitlist →"
         />

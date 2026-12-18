@@ -2,7 +2,7 @@ import 'server-only'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { APP_ID } from '@/lib/app'
 
-// Cross-app AI usage ledger. Every metered spend (any of the seven apps, when they log to the
+// Cross-app AI usage ledger. Every metered spend (any of the eight apps, when they log to the
 // shared Supabase) writes one row here; the mothership wallet reads it back as the portfolio-wide
 // burn dashboard. Service-role only (RLS on, no public policy). No-ops when unconfigured so the
 // AI paths and the storefront keep working with zero secrets.

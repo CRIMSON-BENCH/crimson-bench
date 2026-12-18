@@ -4,6 +4,7 @@ import { getAuthedUserId } from '@crimson-bench/core/auth'
 import Breadcrumb from '@/components/Breadcrumb'
 import QuickAsk from '@/components/QuickAsk'
 import TokenBalance from '@/components/TokenBalance'
+import AppLauncher from '@/components/AppLauncher'
 import { CLERK_ENABLED, crossAppUrl, APP_ID } from '@/lib/app'
 import { getUserPlan } from '@/lib/entitlement-server'
 import { unlockedAppIdsForPlan, tokensForPlan, getSuiteBundle } from '@/lib/suite-bundles'
@@ -100,6 +101,22 @@ export default async function DashboardPage() {
             ) : null}
           </div>
         </div>
+      </section>
+
+      {/* App launcher — the whole suite, one tap away (SSO carries through). */}
+      <section className="max-w-6xl mx-auto px-6 pt-10">
+        <div className="flex items-end justify-between gap-4 mb-4 flex-wrap">
+          <div>
+            <h2 className="font-serif text-2xl text-slate-900 dark:text-white">Open any app</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              All eight Crimson Bench apps, one sign-in, one shared wallet.
+            </p>
+          </div>
+          <Link href="/suite" className="text-sm text-[#B01C24] underline whitespace-nowrap">
+            About the suite →
+          </Link>
+        </div>
+        <AppLauncher ownedIds={ownedIds} />
       </section>
 
       <section className="max-w-6xl mx-auto px-6 py-10 grid gap-10 lg:grid-cols-3">

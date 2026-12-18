@@ -42,7 +42,7 @@ export default function EcosystemPage() {
             Already a customer of one of our apps?
           </h2>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-5 max-w-xl mx-auto">
-            If you use PitchReadyAI, RFPScript, PolySimOS, 3DBuildBot, or AIDisputeEngine, you get{' '}
+            If you use any of our other apps — PitchReadyAI, RFPScribe, PolySim OS, 3DBuildBot, SyllioAI, AI Dispute Engine, or Scoville Splice — you get{' '}
             <strong className="text-slate-800 dark:text-slate-200">{RECIPROCAL_PCT}% off Crimson Bench</strong> — every
             simulator, toolkit, and company model. Just use the code at checkout.
           </p>

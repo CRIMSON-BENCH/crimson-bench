@@ -8,7 +8,7 @@ import {
 } from '@crimson-bench/core/email'
 import { APP_ID, SITE_URL } from '@/lib/app'
 
-// Lifecycle email for the mothership (CB-EMAIL-CATALOG). One Resend key, seven brands: every
+// Lifecycle email for the mothership (CB-EMAIL-CATALOG). One Resend key, eight brands: every
 // send routes through @crimson-bench/core/email stamped with appId 'cb', so the from-name,
 // reply-to, brand accent, and the operative legal footer (APP_BRANDS.cb.disclaimer) are injected
 // automatically — the "legal disclaimer in every email" requirement is met by construction.
