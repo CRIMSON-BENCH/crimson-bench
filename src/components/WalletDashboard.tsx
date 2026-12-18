@@ -84,7 +84,7 @@ export default function WalletDashboard() {
             </p>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
               {bal.configured
-                ? 'Spendable on metered AI in any of the seven apps.'
+                ? 'Spendable on metered AI in any of the eight apps.'
                 : 'Wallet service connecting — your balance appears here once it is live.'}
             </p>
           </>

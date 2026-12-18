@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { cbHaptic } from '@crimson-bench/core'
 
 /**
  * "Ask Crimson" — the Command Dashboard's inline operator. Runs one metered concierge step
@@ -26,6 +27,7 @@ export default function QuickAsk() {
   async function ask(q?: string) {
     const prompt = (q ?? input).trim()
     if (!prompt || state === 'asking') return
+    cbHaptic('light') // native tap feedback on the Capacitor shell; no-op on web
     if (q) setInput(q)
     setState('asking')
     setAnswer('')

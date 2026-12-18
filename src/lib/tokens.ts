@@ -20,7 +20,7 @@ export const TOKEN_PACKS: TokenPack[] = [
   { id: 'spark', name: 'Spark', tokens: 100_000, priceUsd: 10, blurb: 'A handful of live agent runs to try the paid tools.' },
   { id: 'builder', name: 'Builder', tokens: 500_000, priceUsd: 40, blurb: 'A week of steady building across the bench.', bestValue: true },
   { id: 'operator', name: 'Operator', tokens: 2_000_000, priceUsd: 140, blurb: 'Run the whole operator stack, every day.' },
-  { id: 'scale', name: 'Scale', tokens: 10_000_000, priceUsd: 600, blurb: 'Team-scale usage across all seven apps.' },
+  { id: 'scale', name: 'Scale', tokens: 10_000_000, priceUsd: 600, blurb: 'Team-scale usage across all eight apps.' },
 ]
 
 export function getTokenPack(id: string): TokenPack | undefined {

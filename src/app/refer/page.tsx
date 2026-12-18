@@ -22,7 +22,7 @@ export default function ReferPage() {
             One link. Credit on everything they buy.
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-            Your referral link works across all seven apps. Refer someone once and earn{' '}
+            Your referral link works across all eight apps. Refer someone once and earn{' '}
             {REFERRAL_REWARD.referrerPct}% recurring on whatever they spend — the mothership, a stack, tokens, or any
             sibling app — for {REFERRAL_REWARD.durationMonths} months.
           </p>

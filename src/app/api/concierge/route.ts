@@ -61,7 +61,7 @@ function systemPrompt(): string {
     (a) => `- ${a.id} (${a.name}): ${a.blurb}. Can: ${a.capabilities.map((c) => `${c.key}=${c.verb}`).join('; ') || 'route only'}.`
   )
   return [
-    'You are the Crimson Concierge — the single assistant across The Crimson Bench ecosystem of seven apps.',
+    'You are the Crimson Concierge — the single assistant across The Crimson Bench ecosystem of eight apps.',
     'Given a user request, produce a concise orchestration plan: which app(s) to use, in order, and why.',
     'Only use these apps and capability keys:',
     ...lines,

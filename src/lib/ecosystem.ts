@@ -1,6 +1,10 @@
-// The wider ecosystem — the founder's other SaaS products, cross-promoted to
-// Crimson Bench buyers. Buyers get a standing discount (coupon set up inside each
-// app by the owner). URLS + TAGLINES ARE DRAFTS pending owner confirmation.
+// Cross-promo for the rest of the Crimson Bench suite — the founder's other apps, promoted to
+// Crimson Bench buyers with a standing discount (coupon configured inside each app by the owner).
+//
+// The app list is DERIVED from the canonical suite registry (src/lib/suite-apps.ts) so names and
+// URLs are defined once and can never drift. Only the marketing copy (tagline/desc/pairs) lives here.
+
+import { siblingApps } from '@/lib/suite-apps'
 
 export interface EcoApp {
   name: string
@@ -21,45 +25,54 @@ export const ECO_COUPON = 'CRIMSON20'
 export const RECIPROCAL_PCT = 15
 export const RECIPROCAL_COUPON = 'CRIMSON15'
 
-export const ECOSYSTEM: EcoApp[] = [
-  {
-    name: 'PitchReadyAI',
-    url: 'https://pitchreadyai.com',
-    tagline: 'Get your pitch investor-ready with AI.',
-    desc: 'AI that sharpens your deck, narrative, and answers before you walk into the room.',
-    pairs: 'Pairs with the Seed Pitch Deck & fundraising toolkits.',
-    coupon: ECO_COUPON,
+/** Per-app cross-promo copy, keyed by the canonical suite id. */
+const ECO_COPY: Record<string, { tagline: string; desc: string; pairs: string }> = {
+  '3db': {
+    tagline: 'AI-assisted parametric 3D, from spec to print.',
+    desc: 'Turn a prompt or a spec into print-ready parametric 3D, with a DFM copilot checking every part.',
+    pairs: 'Pairs with the construction & hardware operating models.',
   },
-  {
-    name: 'RFPScript',
-    url: 'https://rfpscript.com',
-    tagline: 'Win more RFPs with AI-drafted responses.',
-    desc: 'Turn a blank RFP into a polished, on-message response in a fraction of the time.',
-    pairs: 'Pairs with the sales & go-to-market toolkits.',
-    coupon: ECO_COUPON,
-  },
-  {
-    name: 'PolySimOS',
-    url: 'https://polysimos.com',
-    tagline: 'An operating system for business simulations.',
-    desc: 'Build, run, and share interactive simulations of any business scenario.',
+  poly: {
+    tagline: 'The browser MATLAB for business and science.',
+    desc: 'Build, run, and share interactive simulations and quantitative models — no install, right in the browser.',
     pairs: 'Pairs with the 500 Crimson Bench simulators.',
-    coupon: ECO_COUPON,
   },
-  {
-    name: '3DBuildBot',
-    url: 'https://3dbuildbot.com',
-    tagline: 'AI-assisted 3D building, automated.',
-    desc: 'Go from spec to 3D build faster with an AI copilot doing the heavy lifting.',
-    pairs: 'Pairs with the Construction company operating model.',
-    coupon: ECO_COUPON,
+  rfp: {
+    tagline: 'Win more grants and RFPs with AI-drafted responses.',
+    desc: 'Turn a blank RFP or grant call into a compliant, on-message draft in a fraction of the time.',
+    pairs: 'Pairs with the sales & go-to-market toolkits.',
   },
-  {
-    name: 'AIDisputeEngine',
-    url: 'https://aidisputeengine.com',
+  syl: {
+    tagline: 'The AI operating system for students and teachers.',
+    desc: 'Lesson plans, study tools, and classroom workflows — one assistant across the whole school day.',
+    pairs: 'Pairs with the training & enablement toolkits.',
+  },
+  pit: {
+    tagline: 'Get your pitch investor-ready with AI.',
+    desc: 'Sharpen your deck, narrative, and Q&A before you walk into the room — with a Pitch Score and data room.',
+    pairs: 'Pairs with the Seed Pitch Deck & fundraising toolkits.',
+  },
+  dis: {
     tagline: 'Resolve disputes with AI-built cases.',
-    desc: 'Draft airtight dispute letters and case files with AI, in minutes.',
+    desc: 'Draft airtight demand letters, dispute responses, and case files — landlord, contractor, insurance, and debt.',
     pairs: 'Pairs with the finance & operations toolkits.',
-    coupon: ECO_COUPON,
   },
-]
+  scv: {
+    tagline: 'Build and ship products together.',
+    desc: 'A collaborative platform for teams to design, build, and release products on one shared rail.',
+    pairs: 'Pairs with the product & operations toolkits.',
+  },
+}
+
+/** The partner apps (every suite app except the hub), with cross-promo copy. */
+export const ECOSYSTEM: EcoApp[] = siblingApps().map((a) => {
+  const copy = ECO_COPY[a.id] ?? { tagline: a.blurb, desc: a.blurb, pairs: '' }
+  return {
+    name: a.name,
+    url: a.url,
+    tagline: copy.tagline,
+    desc: copy.desc,
+    pairs: copy.pairs,
+    coupon: ECO_COUPON,
+  }
+})

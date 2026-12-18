@@ -7,7 +7,7 @@ import { SUITE_BUNDLES, bundleMonthlyUsd } from '@/lib/suite-bundles'
 import RecommendedNext from '@/components/RecommendedNext'
 
 export const metadata: Metadata = {
-  title: 'The Suite — One Bench, Seven Apps, One Wallet',
+  title: 'The Suite — One Bench, Eight Apps, One Wallet',
   description:
     'The Crimson Bench suite: all-access membership, curated cross-app stacks, a shared token wallet, the Crimson Concierge, cross-app workflows, Company-in-a-Box, and the fractional-exec bench — the whole operation in one place.',
   alternates: { canonical: '/suite' },
@@ -17,7 +17,7 @@ const PILLARS = [
   { href: '/all-access', eyebrow: 'Membership', title: 'All-Access', blurb: 'One subscription unlocks more of the portfolio at every tier, with a monthly shared-token grant. Up to ~50% under buying the tools apart.' },
   { href: '/stacks', eyebrow: 'Bundles', title: 'Cross-App Stacks', blurb: 'Persona-built bundles — Founder, Operator, Builder, Growth — at one price, 25% under separate subscriptions.' },
   { href: '/wallet', eyebrow: 'Tokens', title: 'Shared Wallet', blurb: 'Buy tokens once; spend them on metered AI in any app. One balance, used everywhere. Free tools never spend.' },
-  { href: '/concierge', eyebrow: 'Assistant', title: 'Crimson Concierge', blurb: 'One assistant that understands your request and routes — and runs — the right tool across all seven apps.' },
+  { href: '/concierge', eyebrow: 'Assistant', title: 'Crimson Concierge', blurb: 'One assistant that understands your request and routes — and runs — the right tool across all eight apps.' },
   { href: '/workflows', eyebrow: 'Automation', title: 'Cross-App Workflows', blurb: 'Guided journeys that chain apps into one run: simulate→print, pitch→contract, company launch, dispute→counsel.' },
   { href: '/company-in-a-box', eyebrow: 'Generator', title: 'Company-in-a-Box', blurb: 'Token-gated AI that assembles a tailored bundle — docs, hiring, finance, compliance — over the 17K catalog.' },
 ]
@@ -31,7 +31,7 @@ export default function SuitePage() {
         <div className="max-w-5xl mx-auto">
           <p className="section-eyebrow mb-4">The Mothership Brings It Together</p>
           <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-tight text-slate-900 dark:text-white max-w-3xl mb-6">
-            One bench. Seven apps. One wallet.
+            One bench. Eight apps. One wallet.
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
             The Crimson Bench is a business-building platform in its own right — and the hub that ties the whole
@@ -102,7 +102,7 @@ export default function SuitePage() {
 
       {/* Portfolio apps */}
       <section className="max-w-6xl mx-auto px-6 pb-16">
-        <h2 className="font-serif text-2xl md:text-3xl text-slate-900 dark:text-white mb-6">The seven apps</h2>
+        <h2 className="font-serif text-2xl md:text-3xl text-slate-900 dark:text-white mb-6">The eight apps</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PORTFOLIO_APPS.map((a) => {
             const self = a.id === APP_ID
@@ -130,7 +130,7 @@ export default function SuitePage() {
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4 flex-wrap">
           <div>
             <p className="font-mono text-[10px] tracking-widest uppercase text-[#B01C24] mb-1">Powered by Crimson Bench</p>
-            <h2 className="font-serif text-2xl text-slate-900 dark:text-white">Build on the same rail the seven apps run on.</h2>
+            <h2 className="font-serif text-2xl text-slate-900 dark:text-white">Build on the same rail the eight apps run on.</h2>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
               CB Network opens our SSO, shared wallet, billing, and distribution to outside AI-SaaS builders. Preview — join the partner waitlist.
             </p>

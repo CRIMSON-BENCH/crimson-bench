@@ -6,7 +6,7 @@ import { allAdapters } from '@/lib/cross-app'
 export const metadata: Metadata = {
   title: 'Crimson Concierge — One Assistant Across Every App',
   description:
-    'Tell the Concierge what you need and it routes — and runs — the right tool across all seven Crimson Bench apps: formation, pitch decks, proposals, simulations, 3D, disputes. Metered against your shared wallet.',
+    'Tell the Concierge what you need and it routes — and runs — the right tool across all eight Crimson Bench apps: formation, pitch decks, proposals, simulations, 3D, disputes. Metered against your shared wallet.',
   alternates: { canonical: '/concierge' },
 }
 
@@ -19,7 +19,7 @@ export default function ConciergePage() {
         <div className="max-w-5xl mx-auto">
           <p className="section-eyebrow mb-4">The Face of the Ecosystem</p>
           <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-tight text-slate-900 dark:text-white max-w-3xl mb-5">
-            One assistant. Seven apps. Zero tab-hopping.
+            One assistant. Eight apps. Zero tab-hopping.
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
             Describe the job in plain language. The Concierge figures out which tools to use, in what order, and runs

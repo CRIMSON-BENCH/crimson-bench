@@ -6,7 +6,7 @@ import MobileTokenStoreCb from '@/components/MobileTokenStoreCb'
 export const metadata: Metadata = {
   title: 'Token Wallet — One Balance, Every App',
   description:
-    'Buy tokens once and spend them on metered AI across all seven Crimson Bench apps. Track your balance, pick a pack, and top up. Free tools never spend tokens.',
+    'Buy tokens once and spend them on metered AI across all eight Crimson Bench apps. Track your balance, pick a pack, and top up. Free tools never spend tokens.',
   alternates: { canonical: '/wallet' },
 }
 
