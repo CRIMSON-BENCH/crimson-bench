@@ -127,3 +127,24 @@ create index if not exists ai_usage_user_time_idx on public.ai_usage (user_id, c
 create index if not exists ai_usage_app_idx on public.ai_usage (app_id);
 alter table public.ai_usage enable row level security;
 -- No public policy: reachable only via the service role (server-side), like the rest of the schema.
+
+-- ---------------------------------------------------------------------------
+-- generations: the user's saved AI outputs (the Workspace, surfaced at /workspace and on the
+-- /dashboard command center). One row per saved answer. Written at generation time by the hub's
+-- metered AI routes (service-role), read back for the signed-in user, and deleted on request or
+-- on account deletion. app_id-scoped, RLS on, service-role only — same posture as ai_usage.
+-- ---------------------------------------------------------------------------
+create table if not exists public.generations (
+  id         uuid primary key default gen_random_uuid(),
+  app_id     text not null,
+  user_id    text not null,
+  feature    text not null,            -- e.g. concierge:agent, concierge:company
+  title      text not null,            -- short label (the prompt, trimmed)
+  input      text,
+  output     text not null,
+  model      text,
+  created_at timestamptz not null default now()
+);
+create index if not exists generations_user_time_idx on public.generations (user_id, app_id, created_at desc);
+alter table public.generations enable row level security;
+-- No public policy: reachable only via the service role (server-side), like the rest of the schema.
