@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getAuthedUserId } from '@crimson-bench/core/auth'
 import Breadcrumb from '@/components/Breadcrumb'
 import RecommendedNext from '@/components/RecommendedNext'
+import DeleteAccount from '@/components/DeleteAccount'
 import { CLERK_ENABLED, crossAppUrl, APP_ID } from '@/lib/app'
 import { getUserPlan } from '@/lib/entitlement-server'
 import { unlockedAppIdsForPlan, tokensForPlan, getSuiteBundle } from '@/lib/suite-bundles'
@@ -121,6 +122,11 @@ export default async function AccountPage() {
         heading="What to add next"
         intro="Picked for what you already run — the apps that pair with it, the stack you're partway into, and the all-access upgrade when it beats buying apart."
       />
+
+      <section id="delete-account" className="max-w-6xl mx-auto px-6 pb-16 pt-4">
+        <h2 className="font-serif text-2xl text-slate-900 dark:text-white mb-4">Account &amp; data</h2>
+        <DeleteAccount />
+      </section>
     </>
   )
 }

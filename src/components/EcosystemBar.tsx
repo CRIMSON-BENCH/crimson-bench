@@ -13,7 +13,24 @@ function ClerkAuthControls() {
   const { isLoaded, isSignedIn } = useAuth()
   if (!isLoaded) return null
   return isSignedIn ? (
-    <UserButton />
+    <div className="flex items-center gap-3">
+      {/* Signed-in command surfaces. The Dashboard is the hub; Account holds the Delete Account
+          flow (Apple Guideline 5.1.1(v)). Both render in the iOS WebView — neither is a commerce
+          surface, so the free-companion gate never hides or redirects them. */}
+      <a
+        href="/dashboard"
+        className="hidden sm:inline font-mono tracking-wider uppercase text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+      >
+        Dashboard
+      </a>
+      <a
+        href="/account"
+        className="font-mono tracking-wider uppercase text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+      >
+        Account
+      </a>
+      <UserButton />
+    </div>
   ) : (
     <SignInButton mode="modal">
       <button className="font-mono tracking-wider uppercase text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">

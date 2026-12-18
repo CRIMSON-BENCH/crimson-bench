@@ -7,7 +7,7 @@ import { isIosCompanion, isCommercePage, isCommerceApi } from '@/lib/companion'
 // pass-through so the public SEO site still builds and serves — no auth, no error.
 const clerkConfigured = !!process.env.CLERK_SECRET_KEY
 
-const protectedRoutes = ['/command(.*)', '/dashboard(.*)', '/admin(.*)', '/account(.*)']
+const protectedRoutes = ['/command(.*)', '/dashboard(.*)', '/admin(.*)', '/account(.*)', '/workspace(.*)']
 
 const auth: NextMiddleware | null = clerkConfigured ? createProtectedMiddleware(protectedRoutes) : null
 

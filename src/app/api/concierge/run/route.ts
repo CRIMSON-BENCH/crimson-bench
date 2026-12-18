@@ -8,6 +8,7 @@ import { APP_ID } from '@/lib/app'
 import { executeCapability, adapterFor, capabilityFor, deepLink } from '@/lib/cross-app'
 import { CIB_SYSTEM_PROMPT } from '@/lib/company-in-a-box'
 import { INSTANT_COMPANY_SYSTEM_PROMPT } from '@/lib/instant-company'
+import { saveGeneration } from '@/lib/generations'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -51,6 +52,16 @@ export async function POST(req: Request) {
         system: cap.system,
         prompt: input,
         maxTokens: cap.maxTokens,
+      })
+      // Persist to the user's Workspace so the answer is revisitable (flagship: stateful hub).
+      // Best-effort — never blocks or fails the response.
+      void saveGeneration({
+        userId,
+        feature: `concierge:${capabilityKey}`,
+        title: input,
+        input,
+        output: out.text,
+        model: out.model,
       })
       return NextResponse.json({
         executed: true,
