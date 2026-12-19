@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" font-family="-apple-system,Helvetica,Arial,sans-serif">
+<defs>
+<radialGradient id="bg" cx="50%" cy="22%" r="90%"><stop offset="0%" stop-color="#0B1226"/><stop offset="60%" stop-color="#050915"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+<radialGradient id="orb" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#E03A45"/><stop offset="55%" stop-color="#B01C24"/><stop offset="100%" stop-color="#6E0F15"/></radialGradient>
+<linearGradient id="crim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E03A45"/><stop offset="100%" stop-color="#8A151C"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1480" height="1000" fill="url(#bg)"/>
+<rect x="40" y="36" width="1400" height="872" rx="40" fill="#ffffff07" stroke="#ffffff14"/>
+<text x="80" y="92" font-size="13" font-weight="600" fill="#E03A45" text-anchor="start" font-family="ui-monospace,Menlo,monospace" letter-spacing="2.4">COMMAND CENTER</text>
+<text x="80" y="128" font-size="30" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Welcome back, Priyanca</text>
+<rect x="1160" y="96" width="240" height="40" rx="20" fill="#ffffff0d" stroke="#ffffff14"/>
+<circle cx="1184" cy="116" r="5" fill="#3FD07A"/>
+<text x="1200" y="121" font-size="14" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >5 / 7 operational</text>
+<rect x="80" y="160" width="1320" height="150" rx="30" fill="#ffffff0f" stroke="#ffffff1f"/>
+<circle cx="190" cy="235" r="46" fill="url(#orb)" filter="url(#glow)"/>
+<circle cx="172" cy="218" r="7" fill="#ffffffcc"/>
+<text x="270" y="202" font-size="12" font-weight="600" fill="#E03A45" text-anchor="start" font-family="ui-monospace,Menlo,monospace" letter-spacing="2">SHARED TOKEN WALLET</text>
+<rect x="468" y="188" width="52" height="22" rx="11" fill="#B01C2433" stroke="#B01C2499"/>
+<text x="494" y="203" font-size="10" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1.5">PRO</text>
+<text x="270" y="256" font-size="54" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >1,840</text>
+<text x="452" y="256" font-size="18" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >tokens</text>
+<text x="270" y="284" font-size="14" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Spend across all seven apps. Pro grants 4,000 / mo.</text>
+<circle cx="1230" cy="218" r="27" fill="url(#crim)" stroke="#ffffff40"/>
+<text x="1230" y="225" font-size="18" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >PF</text>
+<rect x="1150" y="252" width="170" height="42" rx="21" fill="url(#crim)" stroke="#ffffff22"/>
+<text x="1235" y="279" font-size="15" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >+  Add tokens</text>
+<text x="80" y="364" font-size="12" font-weight="600" fill="#E03A45" text-anchor="start" font-family="ui-monospace,Menlo,monospace" letter-spacing="2">THE SUITE</text>
+<text x="80" y="390" font-size="20" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Seven apps, one spatial workspace</text>
+<rect x="80" y="416" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="102" y="438" width="52" height="52" rx="14" fill="#B01C24"/>
+<rect x="102" y="438" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="170" y="462" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >The Crimson Bench</text>
+<text x="170" y="482" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >The mothership — build a company</text>
+<circle cx="175" cy="500" r="5" fill="#3FD07A"/>
+<text x="186" y="504" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Operational</text>
+<line x1="102" y1="520" x2="376" y2="520" stroke="#ffffff14"/>
+<rect x="102" y="534" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="114" y="553" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="320" y="539" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="342" y="552" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="102" y="568" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="114" y="587" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="320" y="573" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="342" y="586" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="102" y="590" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="239.0" y="609" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="418" y="416" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="440" y="438" width="52" height="52" rx="14" fill="#5CB8FF"/>
+<rect x="440" y="438" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="508" y="462" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >3DBuildBot</text>
+<text x="508" y="482" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Parametric 3D — model &amp; print</text>
+<circle cx="513" cy="500" r="5" fill="#3FD07A"/>
+<text x="524" y="504" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Operational</text>
+<line x1="440" y1="520" x2="714" y2="520" stroke="#ffffff14"/>
+<rect x="440" y="534" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="452" y="553" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="658" y="539" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="680" y="552" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="440" y="568" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="452" y="587" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="658" y="573" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="680" y="586" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="440" y="590" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="577.0" y="609" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="756" y="416" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="778" y="438" width="52" height="52" rx="14" fill="#8C78FF"/>
+<rect x="778" y="438" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="846" y="462" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >PolySim OS</text>
+<text x="846" y="482" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >The browser MATLAB</text>
+<circle cx="851" cy="500" r="5" fill="#3FD07A"/>
+<text x="862" y="504" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Operational</text>
+<line x1="778" y1="520" x2="1052" y2="520" stroke="#ffffff14"/>
+<rect x="778" y="534" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="790" y="553" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="996" y="539" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="1018" y="552" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="778" y="568" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="790" y="587" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="996" y="573" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="1018" y="586" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="778" y="590" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="915.0" y="609" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="1094" y="416" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="1116" y="438" width="52" height="52" rx="14" fill="#FAB34D"/>
+<rect x="1116" y="438" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="1184" y="462" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >RFPScribe</text>
+<text x="1184" y="482" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Grants &amp; RFP, won</text>
+<circle cx="1189" cy="500" r="5" fill="#3FD07A"/>
+<text x="1200" y="504" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Operational</text>
+<line x1="1116" y1="520" x2="1390" y2="520" stroke="#ffffff14"/>
+<rect x="1116" y="534" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="1128" y="553" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="1334" y="539" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="1356" y="552" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="1116" y="568" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="1128" y="587" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="1334" y="573" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="1356" y="586" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="1116" y="590" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="1253.0" y="609" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="80" y="648" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="102" y="670" width="52" height="52" rx="14" fill="#4DD6B3"/>
+<rect x="102" y="670" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="170" y="694" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >SyllioAI</text>
+<text x="170" y="714" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Student &amp; teacher OS</text>
+<circle cx="175" cy="732" r="5" fill="#EBD234"/>
+<text x="186" y="736" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Degraded</text>
+<line x1="102" y1="752" x2="376" y2="752" stroke="#ffffff14"/>
+<rect x="102" y="766" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="114" y="785" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="320" y="771" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="342" y="784" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="102" y="800" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="114" y="819" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="320" y="805" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="342" y="818" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="102" y="822" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="239.0" y="841" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="418" y="648" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="440" y="670" width="52" height="52" rx="14" fill="#F26BCC"/>
+<rect x="440" y="670" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="508" y="694" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >PitchReadyAI</text>
+<text x="508" y="714" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Creator pitch decks</text>
+<circle cx="513" cy="732" r="5" fill="#3FD07A"/>
+<text x="524" y="736" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Operational</text>
+<line x1="440" y1="752" x2="714" y2="752" stroke="#ffffff14"/>
+<rect x="440" y="766" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="452" y="785" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="658" y="771" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="680" y="784" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="440" y="800" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="452" y="819" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="658" y="805" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="680" y="818" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="440" y="822" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="577.0" y="841" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="756" y="648" width="318" height="212" rx="26" fill="#ffffff0d" stroke="#ffffff1c"/>
+<rect x="778" y="670" width="52" height="52" rx="14" fill="#C7CCDB"/>
+<rect x="778" y="670" width="52" height="52" rx="14" fill="none" stroke="#ffffff33"/>
+<text x="846" y="694" font-size="17" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >AI Dispute Engine</text>
+<text x="846" y="714" font-size="11.5" font-weight="500" fill="#AEB6C6" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Legal self-help</text>
+<circle cx="851" cy="732" r="5" fill="#E03A45"/>
+<text x="862" y="736" font-size="10.5" font-weight="600" fill="#AEB6C6" text-anchor="start" font-family="ui-monospace,Menlo,monospace" >Offline</text>
+<line x1="778" y1="752" x2="1052" y2="752" stroke="#ffffff14"/>
+<rect x="778" y="766" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="790" y="785" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Quick action</text>
+<rect x="996" y="771" width="44" height="18" rx="9" fill="#B01C2422" stroke="#B01C2288"/>
+<text x="1018" y="784" font-size="10.5" font-weight="600" fill="#E8707A" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" >60</text>
+<rect x="778" y="800" width="274" height="28" rx="9" fill="#ffffff0d"/>
+<text x="790" y="819" font-size="12" font-weight="500" fill="#E8EBF2" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Browse — free</text>
+<rect x="996" y="805" width="44" height="18" rx="9" fill="#3FD07A22"/>
+<text x="1018" y="818" font-size="8.5" font-weight="600" fill="#8CE3AE" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" letter-spacing="1">FREE</text>
+<rect x="778" y="822" width="274" height="28" rx="9" fill="url(#crim)"/>
+<text x="915.0" y="841" font-size="12.5" font-weight="600" fill="#fff" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Open experience</text>
+<rect x="460.0" y="922" width="560" height="52" rx="26" fill="#0b1226cc" stroke="#ffffff22"/>
+<text x="500.0" y="954" font-size="15" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >◆  Orbit</text>
+<text x="660.0" y="954" font-size="15" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >★  Membership</text>
+<text x="820.0" y="954" font-size="15" font-weight="600" fill="#F3F5FA" text-anchor="start" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >⛰  Immersive</text>
+<circle cx="986.0" cy="948" r="15" fill="#ffffff14"/>
+<text x="986.0" y="954" font-size="16" font-weight="600" fill="#F3F5FA" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >☺</text>
+<text x="740.0" y="982" font-size="12.5" font-weight="500" fill="#6B7486" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" >Design reference — generated from the SwiftUI command-center layout. Not a live simulator capture (visionOS Simulator is Apple-Silicon-only).</text>
+</svg>
