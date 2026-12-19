@@ -39,21 +39,22 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Free-companion gate (Apple App Store Guideline 3.1.1)
+   iOS commerce gate (Apple App Store Guideline 3.1.1)
    On the iOS WebView UA, <html> gets .ios-companion (pre-paint, see layout.tsx).
-   Every commerce surface is hidden; a web-only notice is shown. Android + web keep commerce.
-   (The route gate in middleware.ts redirects the dedicated storefront pages; these rules hide
-    commerce controls — the shared BuyButton, plans table, wallet UI — that appear on OTHER pages,
-    plus any links to the gated pages, e.g. in the footer.)
+   With full Apple IAP live (IOS_IAP_ENABLED in src/lib/companion.ts), the Stripe controls stay
+   hidden everywhere while the in-app StoreKit store (MobileTokenStoreCb, outside [data-commerce])
+   renders on /plans, /all-access and /wallet — so Apple IAP is the only purchase path on iOS.
+   (The route gate in middleware.ts still redirects the no-IAP storefronts; these rules hide the
+    Stripe BuyButton / plans table / wallet UI wherever they appear, plus links to the redirected
+    pages.)
    ──────────────────────────────────────────────────────────────────────── */
 .ios-companion [data-commerce] {
   display: none !important;
 }
-/* Links to the gated commerce/pricing pages, wherever they appear (footer columns, teasers), so no
-   path to digital pricing is offered on iOS (free-companion v1 — see src/lib/companion.ts). */
-.ios-companion a[href^="/all-access"],
-.ios-companion a[href^="/plans"],
-.ios-companion a[href^="/wallet"],
+/* Links to the pages the iOS build still redirects (middleware.ts NON_IAP_COMMERCE_PAGES), wherever
+   they appear (footer columns, teasers), so no non-IAP digital pricing path is offered. Keep this
+   list in step with companion.ts: when IOS_IAP_ENABLED is false, also re-add /all-access, /plans
+   and /wallet here (they redirect in free-companion mode). */
 .ios-companion a[href^="/suite"],
 .ios-companion a[href^="/pricing"],
 .ios-companion a[href^="/bundles"],

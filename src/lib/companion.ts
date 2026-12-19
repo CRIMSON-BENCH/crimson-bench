@@ -27,27 +27,47 @@ export function isAndroidApp(ua: string | null | undefined): boolean {
   return typeof ua === 'string' && ua.includes(ANDROID_APP_UA)
 }
 
-// Free-companion v1 (Apple Guideline 3.1.1): on the iOS WebView UA, redirect EVERY dedicated
-// commerce / pricing / storefront page to /companion so no digital pricing or checkout shows — the
-// safest submission posture (matches PolySim/Syllio). This supersedes, for v1, the IAP
-// reconciliation that let /all-access, /wallet and /plans render on iOS: the Apple IAP store
-// (MobileTokenStore) stays in the codebase but is gated off iOS until the App Store Connect IAP
-// products exist and the owner re-enables it.
-// NOTE: this hides the dedicated purchase/pricing PAGES. Digital price *mentions* baked into
-// marketing copy / FAQs / metadata on content pages (e.g. "Toolkit Pro $180/mo" on /pro-tools,
-// /start; toolkit prices on /digital-products) are NOT covered by this gate — scrubbing those is a
-// separate content pass. (/pricing is flat-rate CONSULTING = a real-world service allowed to be
-// priced externally, but the page also references the digital tiers, so it redirects on iOS too.)
-export const COMMERCE_PAGE_PREFIXES = [
-  '/all-access', // all-access membership (digital subscription)
-  '/plans', // plans & pricing tiers (digital subscription)
-  '/wallet', // token wallet storefront + buys (digital consumable)
-  '/suite', // suite overview — renders cross-app stack pricing
-  '/pricing', // consulting pricing page (also references the digital tiers)
-  '/bundles', // curated cross-app bundles
-  '/stacks', // cross-app stacks / bundled subscriptions
-  '/digital-products', // digital toolkit store (index + [slug] + category) — free-companion v1: buy on web
+// iOS commerce posture (Apple Guideline 3.1.1) — one switch for the whole app.
+//
+//   IOS_IAP_ENABLED = true  → FULL APPLE IAP. The three pages that sell a digital good with a
+//     StoreKit equivalent — /plans and /all-access (the auto-renewing subscriptions) and /wallet
+//     (the consumable token packs) — RENDER on iOS and show the real in-app StoreKit buy buttons
+//     (<MobileTokenStoreCb>). The Stripe controls on those same pages stay hidden via
+//     `.ios-companion [data-commerce]`, and /api/stripe/checkout still 403s, so the ONLY purchase
+//     path a reviewer sees on iOS is Apple IAP. The remaining storefronts (below) still redirect,
+//     because they price things with no clean per-item IAP product (cross-app bundles/stacks, the
+//     suite overview, the toolkit store) or a real-world consulting service (/pricing). Requires
+//     the App Store Connect IAP products + the Paid Applications Agreement to be live (owner-gated).
+//
+//   IOS_IAP_ENABLED = false → FREE-COMPANION v1. Every commerce/pricing page (IAP pages included)
+//     redirects to /companion, so no in-app purchase path shows at all — the safe fallback used
+//     before the IAP products existed. Flip this one constant to switch the whole posture; keep the
+//     globals.css link-hide block (below) in step with it.
+//
+// NOTE: the gate hides the dedicated purchase/pricing PAGES + their nav links (globals.css). Digital
+// price *mentions* baked into marketing copy / FAQs / metadata on content pages (e.g. "Toolkit Pro
+// $180/mo" on /pro-tools, /start; toolkit prices on /digital-products) are a separate content pass.
+export const IOS_IAP_ENABLED = true
+
+/** Digital-good pages with a StoreKit IAP equivalent — shown on iOS when IAP is live, else redirected. */
+const IAP_COMMERCE_PAGES = [
+  '/all-access', // all-access membership → com.crimsonbench.app.sub.{starter,pro,business,scale}
+  '/plans', // plans & pricing tiers → the same auto-renewing subscriptions
+  '/wallet', // token wallet storefront → com.crimsonbench.app.tokens.{small,medium,large}
 ] as const
+
+/** Storefronts with no clean per-item IAP mapping, or a real-world service — always redirected on iOS. */
+const NON_IAP_COMMERCE_PAGES = [
+  '/suite', // suite overview — renders cross-app stack pricing
+  '/pricing', // consulting pricing page (real-world service; also references the digital tiers)
+  '/bundles', // curated cross-app bundles (no per-bundle IAP product)
+  '/stacks', // cross-app stacks / bundled subscriptions (no per-stack IAP product)
+  '/digital-products', // digital toolkit store (index + [slug] + category) — unlocked with wallet tokens, bought on web
+] as const
+
+export const COMMERCE_PAGE_PREFIXES: readonly string[] = IOS_IAP_ENABLED
+  ? NON_IAP_COMMERCE_PAGES
+  : [...IAP_COMMERCE_PAGES, ...NON_IAP_COMMERCE_PAGES]
 
 /** Purchase API routes that must hard-403 under the iOS companion UA. The single checkout
  *  route handles subscriptions, bundles AND one-time/token-pack payments, so it is the complete

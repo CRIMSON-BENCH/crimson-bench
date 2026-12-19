@@ -69,8 +69,9 @@ const DISCLAIMER =
   'The Crimson Bench provides fractional consulting and advisory services only. We are not a licensed employment agency, staffing firm, law firm, financial advisor, or registered investment advisor. Nothing on this website constitutes legal, financial, accounting, or professional advice of any kind. Past mandates are provided for illustrative purposes only and do not guarantee future results. “Ivy League” refers to the educational background of individual operators. All engagements are subject to signed Consulting Services Agreements.'
 
 /** Shared cb-core footer, carrying the app's columns, legal links and disclaimer rider.
- *  In the iOS free-companion build a web-only notice is appended (commerce links in the columns
- *  are hidden by the companion CSS); Android and the web show the normal footer. */
+ *  On the iOS build an in-app notice is appended: memberships and token packs buy right here
+ *  via Apple In-App Purchase, while the cross-app bundles/stacks and consulting plans (whose
+ *  links the companion CSS hides) stay on the web. Android and the web show the normal footer. */
 export default function SiteFooter() {
   return (
     <>
@@ -79,7 +80,8 @@ export default function SiteFooter() {
         data-companion-only
         className="px-6 py-4 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800"
       >
-        Membership, the token wallet and billing are managed on the web at crimsonbench.com.
+        Buy memberships and token packs right here in the app. Cross-app bundles and consulting plans
+        are managed on the web at crimsonbench.com.
       </p>
     </>
   )
