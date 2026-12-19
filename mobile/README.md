@@ -43,23 +43,31 @@ npx cap open android                              # build / run in Android Studi
 `npx cap sync` reads `capacitor.config.json`, so the UA markers, `contentInset`, and the StatusBar
 overlay config below flow into both native projects automatically.
 
-## Free-companion gate (Apple Guideline 3.1.1) — iOS only
+## iOS commerce gate (Apple Guideline 3.1.1) — iOS only
 
 The iOS WebView appends `CrimsonBenchiOS` to its user agent (`ios.appendUserAgent`); Android
-appends `CrimsonBenchAndroid`. On the iOS marker the site runs as a **free companion**: every
-commerce surface (all-access membership, token wallet storefront, token buys, pricing, checkout)
-is hidden and the purchase API hard-403s, so a reviewer never sees a non-IAP purchase path.
+appends `CrimsonBenchAndroid`. One switch in `src/lib/companion.ts` — `IOS_IAP_ENABLED` — sets the
+whole posture:
+
+- **`IOS_IAP_ENABLED = true` (current — full Apple IAP).** `/plans`, `/all-access` and `/wallet`
+  render on iOS and show the real StoreKit buy buttons (`<MobileTokenStoreCb>`), so tokens and the
+  membership are purchasable in-app. The Stripe controls on those pages stay hidden and
+  `/api/stripe/checkout` still 403s, so **Apple IAP is the only purchase path a reviewer sees**. The
+  no-IAP storefronts (`/suite`, `/pricing`, `/bundles`, `/stacks`, `/digital-products`) still
+  redirect to `/companion`. Requires the ASC IAP products + the Paid Applications Agreement live.
+- **`IOS_IAP_ENABLED = false` (fallback — free-companion v1).** Every commerce/pricing page,
+  including the IAP pages, redirects to `/companion`; no in-app purchase path shows at all.
 
 Three layers, single source of truth in `src/lib/companion.ts`:
 
 1. **Pre-paint class** (`layout.tsx`) — adds `.ios-companion` to `<html>` before first paint.
-2. **Route gate** (`middleware.ts`) — on the iOS UA, redirects the storefront pages
-   (`/all-access`, `/wallet`, `/plans`, `/pricing`, `/bundles`, `/stacks`) to `/companion` and
-   returns **403** from `/api/stripe/checkout` (the single route for subscriptions, bundles and
-   token-pack payments).
-3. **CSS** (`globals.css`) — `.ios-companion [data-commerce] { display:none }` hides commerce
-   controls (shared `BuyButton`, plans table, wallet UI) and links to the gated pages that appear
-   on content pages / the footer, and shows the `[data-companion-only]` "manage on the web" notice.
+2. **Route gate** (`middleware.ts`) — on the iOS UA, redirects the `COMMERCE_PAGE_PREFIXES` pages to
+   `/companion` and returns **403** from `/api/stripe/checkout` (the single route for subscriptions,
+   bundles and token-pack payments).
+3. **CSS** (`globals.css`) — `.ios-companion [data-commerce] { display:none }` hides the Stripe
+   controls (shared `BuyButton`, plans table, wallet UI) everywhere, hides links to the redirected
+   pages, and shows the `[data-companion-only]` in-app notice. `<MobileTokenStoreCb>` sits outside
+   the `[data-commerce]` gate, so the StoreKit buttons are not hidden.
 
 Android and the normal web are untouched — full commerce.
 
